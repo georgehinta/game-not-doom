@@ -1,6 +1,6 @@
 public class GameLauncher {
     public static void main(String[] args) {
-        Display display = new Display(600, 600);
+        Display display = new Display(666, 666);
 
     }
 }

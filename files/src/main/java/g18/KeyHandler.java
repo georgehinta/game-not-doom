@@ -1,4 +1,4 @@
-package main;
+package g18;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;

@@ -1,4 +1,4 @@
-package main;
+package g18;
 
 import entity.Player;
 

@@ -42,10 +42,11 @@ public class GamePanel extends JPanel implements Runnable{
         gameThread.start();
 
     }
+
+    /*
+    //SLEEP METHOD GAME LOOP
     @Override
     public void run(){
-
-        //SLEEP METHOD GAME LOOP
 
         double drawInterval = 1000000000/FPS; //draw screen every 0.01666 seconds
         double nextDrawTime = System.nanoTime() + drawInterval;
@@ -74,7 +75,39 @@ public class GamePanel extends JPanel implements Runnable{
             }
         }
     }
+*/
+        //Delta game loop method
+        public void run() {
+            double drawInterval = 1000000000/FPS;
+            double delta = 0;
+            long lastTime = System.nanoTime();
+            long currentTime;
+            long timer = 0;
+            int drawCount = 0;
 
+            while (gameThread != null) {
+
+                currentTime = System.nanoTime();
+
+                delta += (currentTime - lastTime) / drawInterval;
+                timer += (currentTime - lastTime);
+                lastTime = currentTime;
+
+                if(delta >= 1){
+                    update();
+                    repaint();
+                    delta--;
+                    drawCount++;
+                }
+
+                if(timer >= 1000000000) {
+                    System.out.println("FPS: " + drawCount);
+                    drawCount = 0;
+                    timer = 0;
+
+                }
+            }
+        }
         public void update() {
 
             if(keyH.upPressed) {

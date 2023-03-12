@@ -25,6 +25,9 @@ public class GamePanel extends JPanel implements Runnable{
     Thread gameThread;
     Player player = new Player(this,keyH);
 
+    // UI
+    public UI ui = new UI(this);
+
 
     public GamePanel(){
 
@@ -124,7 +127,11 @@ public class GamePanel extends JPanel implements Runnable{
 
             player.draw(g2);
 
+            // UI
+            ui.draw(g2);
+
             g2.dispose();
+
 
         }
     }

@@ -48,6 +48,7 @@ public class Player extends Entity {
         } catch (IOException exc) {
             System.out.println("Error opening player file: " + exc.getMessage());
             worked = 0;
+            // Fix so this works on David's computer
         } if (worked == 0){
             try {
                 /*

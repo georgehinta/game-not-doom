@@ -16,7 +16,7 @@ public class Barrier extends Item{
             System.out.println("problem loading key image");
             e.printStackTrace();
         }
-        collision = true; // NOTE THIS IS FOR TESTING PURPOSE;
+        collision = true;
     }
     
 }

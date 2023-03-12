@@ -33,20 +33,51 @@ public class Player extends Entity {
 
     public void getPlayerImage() {
 
+        int worked = 1;
+
         try {
             up1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_up_1.png").getFile()));
-            up2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_up_2.png").getFile()));
-            down1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_down_1.png").getFile()));
-            down2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_down_2.png").getFile()));
-            right1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_right_1.png").getFile()));
-            right2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_right_2.png").getFile()));
-            left1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_1.png").getFile()));
-            left2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_2.png").getFile()));
-
-
+             up2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_up_2.png").getFile()));
+             down1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_down_1.png").getFile()));
+             down2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_down_2.png").getFile()));
+             right1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_right_1.png").getFile()));
+             right2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_right_2.png").getFile()));
+             left1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_1.png").getFile()));
+             left2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_2.png").getFile()));
+        
         } catch (IOException exc) {
             System.out.println("Error opening player file: " + exc.getMessage());
+            worked = 0;
+        } if (worked == 0){
+            try {
+                /*
+                 * 
+                 up1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_up_1.png").getFile()));
+                 up2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_up_2.png").getFile()));
+                 down1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_down_1.png").getFile()));
+                 down2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_down_2.png").getFile()));
+                 right1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_right_1.png").getFile()));
+                 right2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_right_2.png").getFile()));
+                 left1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_1.png").getFile()));
+                 left2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_2.png").getFile()));
+                 */
+                up1 = ImageIO.read(new File("game/src/main/resources/player/boy_up_1.png"));
+                 up2 =ImageIO.read(new File("game/src/main/resources/player/boy_up_1.png"));
+                 down1 = ImageIO.read(new File("game/src/main/resources/player/boy_up_1.png"));
+                 down2 = ImageIO.read(new File("game/src/main/resources/player/boy_up_1.png"));
+                 right1 = ImageIO.read(new File("game/src/main/resources/player/boy_up_1.png"));
+                 right2 = ImageIO.read(new File("game/src/main/resources/player/boy_up_1.png"));
+                 left1 =ImageIO.read(new File("game/src/main/resources/player/boy_up_1.png"));
+                 left2 = ImageIO.read(new File("game/src/main/resources/player/boy_up_1.png"));
+    
+    
+    
+    
+            } catch (IOException exc) {
+                System.out.println("backup plan failed, David's problem: " + exc.getMessage());
+            } 
         }
+
     }
 
 

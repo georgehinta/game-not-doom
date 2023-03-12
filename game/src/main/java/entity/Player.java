@@ -48,14 +48,14 @@ public class Player extends Entity {
         int worked = 1;
 
         try {
-            up1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_up_1.png").getFile()));
-             up2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_up_2.png").getFile()));
-             down1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_down_1.png").getFile()));
-             down2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_down_2.png").getFile()));
-             right1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_right_1.png").getFile()));
-             right2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_right_2.png").getFile()));
-             left1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_1.png").getFile()));
-             left2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_2.png").getFile()));
+            up1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerUp1.png").getFile()));
+             up2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerUp2.png").getFile()));
+             down1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerDown1.png").getFile()));
+             down2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerDown2.png").getFile()));
+             right1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerRight1.png").getFile()));
+             right2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerRight2.png").getFile()));
+             left1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerLeft1.png").getFile()));
+             left2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerLeft2.png").getFile()));
         
         } catch (IOException exc) {
             System.out.println("Error opening player file: " + exc.getMessage());
@@ -74,14 +74,14 @@ public class Player extends Entity {
                  left1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_1.png").getFile()));
                  left2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_2.png").getFile()));
                  */
-                up1 = ImageIO.read(new File("game/src/main/resources/player/boy_up_1.png"));
-                 up2 =ImageIO.read(new File("game/src/main/resources/player/boy_up_2.png"));
-                 down1 = ImageIO.read(new File("game/src/main/resources/player/boy_down_1.png"));
-                 down2 = ImageIO.read(new File("game/src/main/resources/player/boy_down_2.png"));
-                 right1 = ImageIO.read(new File("game/src/main/resources/player/boy_right_1.png"));
-                 right2 = ImageIO.read(new File("game/src/main/resources/player/boy_right_2.png"));
-                 left1 =ImageIO.read(new File("game/src/main/resources/player/boy_left_1.png"));
-                 left2 = ImageIO.read(new File("game/src/main/resources/player/boy_left_2.png"));
+                up1 = ImageIO.read(new File("game/src/main/resources/player/playerUp1.png"));
+                 up2 =ImageIO.read(new File("game/src/main/resources/player/playerUp2.png"));
+                 down1 = ImageIO.read(new File("game/src/main/resources/player/playerDown1.png"));
+                 down2 = ImageIO.read(new File("game/src/main/resources/player/playerDown2.png"));
+                 right1 = ImageIO.read(new File("game/src/main/resources/player/playerRight1.png"));
+                 right2 = ImageIO.read(new File("game/src/main/resources/player/playerRight2.png"));
+                 left1 =ImageIO.read(new File("game/src/main/resources/player/playerLeft1.png"));
+                 left2 = ImageIO.read(new File("game/src/main/resources/player/playerLeft2.png"));
     
     
     

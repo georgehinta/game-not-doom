@@ -1,0 +1,21 @@
+package item;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
+
+import item.Item;
+
+
+public class Key  extends Item{
+    
+    public Key(){
+        name = "key";
+        try{
+            image = ImageIO.read(getClass().getResourceAsStream("/objects/key.png"));
+        } catch (IOException e){
+            System.out.println("problem loading key image");
+            e.printStackTrace();
+        }
+    }
+    
+}

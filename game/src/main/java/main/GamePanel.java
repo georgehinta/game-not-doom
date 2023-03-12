@@ -1,5 +1,7 @@
 package main;
 
+import item.*;
+
 import entity.Player;
 import tile.TileManager;
 
@@ -25,6 +27,10 @@ public class GamePanel extends JPanel implements Runnable{
     Thread gameThread;
     public HitCheck hChecker = new HitCheck(this);
     Player player = new Player(this,keyH);
+    public ItemSetter iSetter = new ItemSetter(this);
+    public Item items[] = new Item[10];
+
+
 
     // UI
     public UI ui = new UI(this);
@@ -40,6 +46,11 @@ public class GamePanel extends JPanel implements Runnable{
 
     }
 
+    public void setUpGame(){
+
+        iSetter.setItems();
+
+    }
     public void startGameThread(){
 
         gameThread = new Thread(this);
@@ -125,6 +136,14 @@ public class GamePanel extends JPanel implements Runnable{
             Graphics2D g2 = (Graphics2D)g;
 
             tileM.draw(g2);
+
+            items[0].draw(g2, this);
+
+            for (int i = 0; i <items.length;i++){
+                if (items[i] != null){
+                    
+                }
+            }
 
             player.draw(g2);
 

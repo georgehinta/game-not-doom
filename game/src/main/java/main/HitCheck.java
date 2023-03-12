@@ -1,5 +1,8 @@
 package main;
 
+import javax.xml.stream.events.EntityDeclaration;
+import java.awt.*; 
+
 import entity.Entity;
 import main.GamePanel;
 
@@ -62,5 +65,80 @@ public class HitCheck {
                 break;
         }
         
+    }
+
+    public int checkObject(Entity ent, boolean player){
+
+        int index = 999;
+
+        for (int i = 0; i <gp.items.length; i++){
+            if (gp.items[i] != null){
+
+                // get entity's collision box
+                Rectangle ent_collision = new Rectangle(ent.collisionBox.x + ent.x,
+                                                        ent.collisionBox.y + ent.y,
+                                                        ent.collisionBox.width,
+                                                        ent.collisionBox.height);
+                // get object's collision box
+                Rectangle item_collision = new Rectangle(gp.items[i].x + gp.tileSize/4, gp.items[i].y + gp.tileSize/4, 
+                                                        gp.tileSize/2, gp.tileSize/2);
+                
+
+                switch(ent.direction){
+                    case "up":
+                        ent_collision.y -= ent.speed;
+                        if (ent_collision.intersects(item_collision)){
+                            //System.out.println("up collision!");
+                            if (gp.items[i].collision){
+                                ent.collisionOn = true;
+                            }
+                            if (player == true){
+                                index = i;
+                            }
+                        }
+                        break;
+                    case "down":
+                        ent_collision.y += ent.speed;
+                        if (ent_collision.intersects(item_collision)){
+                            //System.out.println("down collision!");
+                            if (gp.items[i].collision){
+                                ent.collisionOn = true;
+                            }
+                            if (player == true){
+                                index = i;
+                            }
+                        }
+                        break;
+                    case "left":
+                        ent_collision.x -= ent.speed;
+                        if (ent_collision.intersects(item_collision)){
+                            //System.out.println("left collision!");
+                            if (gp.items[i].collision){
+                                ent.collisionOn = true;
+                            }
+                            if (player == true){
+                                index = i;
+                            }
+                        }
+                        break;
+                    case "right":
+                        ent_collision.x += ent.speed;
+                        if (ent_collision.intersects(item_collision)){
+                            //System.out.println("right collision!");
+                            if (gp.items[i].collision){
+                                ent.collisionOn = true;
+                            }
+                            if (player == true){
+                                index = i;
+                            }
+                        }
+                        break;
+
+                }
+
+            }
+        }
+
+        return index;
     }
 }

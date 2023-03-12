@@ -13,6 +13,8 @@ public class Player extends Entity {
     GamePanel gp;
     KeyHandler keyH;
 
+    int keyCount = 0;
+
     public Player(GamePanel gp, KeyHandler keyH) {
 
         this.gp = gp;
@@ -25,6 +27,7 @@ public class Player extends Entity {
         ///------------///
         ///------------///
         ///------------///
+
 
 
         setDefaultValues();
@@ -114,6 +117,9 @@ public class Player extends Entity {
             // checking for collidable boxes in direction of travel
             collisionOn = false;
             gp.hChecker.CheckTile(this);
+
+            int itemIndex = gp.hChecker.checkObject(this,true);
+            pickUpObjecet(itemIndex);
             
             if (!collisionOn){
                 switch(direction){
@@ -143,6 +149,15 @@ public class Player extends Entity {
                 spriteCounter = 0;
             }
         }
+    }
+
+    public void pickUpObjecet(int i){
+        if (i != 999){
+            gp.items[i] = null; // default to dispose of item
+            //System.out.println(i);
+            keyCount ++;
+        }
+
     }
 
     public void draw(Graphics2D g2) {

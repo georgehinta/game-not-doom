@@ -137,7 +137,9 @@ public class GamePanel extends JPanel implements Runnable{
 
             tileM.draw(g2);
 
-            items[0].draw(g2, this);
+            if (items[0] != null){
+                items[0].draw(g2, this);
+            }
 
             for (int i = 0; i <items.length;i++){
                 if (items[i] != null){

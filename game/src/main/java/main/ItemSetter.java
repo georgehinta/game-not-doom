@@ -13,7 +13,7 @@ public class ItemSetter {
     
     public void setItems(){
         gp.items[0] = new Key();
-        gp.items[0].x = 1 * gp.tileSize;
-        gp.items[0].y = 1 * gp.tileSize;
+        gp.items[0].x = 9 * gp.tileSize;
+        gp.items[0].y = 14 * gp.tileSize;
     }
 }

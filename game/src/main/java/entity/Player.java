@@ -18,6 +18,15 @@ public class Player extends Entity {
         this.gp = gp;
         this.keyH = keyH;
 
+        collisionBox = new Rectangle(gp.tileSize/6,gp.tileSize/3, gp.tileSize*2/3, gp.tileSize*2/3); // adjust as we go
+        //////////////////
+        //////////////////
+        ///------------///
+        ///------------///
+        ///------------///
+        ///------------///
+
+
         setDefaultValues();
         getPlayerImage();
 
@@ -88,19 +97,39 @@ public class Player extends Entity {
 
             if(keyH.upPressed) {
                 direction = "up";
-                y -= speed;
             }
             else if(keyH.downPressed) {
                 direction = "down";
-                y += speed;
+                
             }
             else if(keyH.leftPressed) {
                 direction = "left";
-                x -= speed;
+                
             }
             else if(keyH.rightPressed) {
                 direction = "right";
-                x += speed;
+                
+            }
+            
+            // checking for collidable boxes in direction of travel
+            collisionOn = false;
+            gp.hChecker.CheckTile(this);
+            
+            if (!collisionOn){
+                switch(direction){
+                    case "up":
+                    y -= speed;
+                        break;
+                    case "down":
+                    y += speed;
+                        break;
+                    case "left":
+                    x -= speed;
+                        break;
+                    case "right":
+                    x += speed;
+                        break;
+                }
             }
 
             spriteCounter++;

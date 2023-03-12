@@ -12,7 +12,7 @@ public class GamePanel extends JPanel implements Runnable{
     final int scale = 3;
 
     public final int tileSize = originalTileSize * scale; //48x48 tile
-    public final int maxScreenCol =20;
+    public final int maxScreenCol = 20;
     public final int maxScreenRow = 20;
     public final int screenWidth = tileSize * maxScreenCol; //768 pixels
     public final int screenHeight = tileSize * maxScreenRow; //576 pixels
@@ -20,9 +20,10 @@ public class GamePanel extends JPanel implements Runnable{
     //FPS - frames per second
     int FPS = 60;
 
-    TileManager tileM = new TileManager(this);
+    public TileManager tileM = new TileManager(this);
     KeyHandler keyH = new KeyHandler();
     Thread gameThread;
+    public HitCheck hChecker = new HitCheck(this);
     Player player = new Player(this,keyH);
 
     // UI

@@ -42,7 +42,7 @@ public class TileManager {
             System.out.println("error opening tile file: " + exc.getMessage());
         }
     }
-
+//igt coimmit push text
     public void loadMap() {
         try {
             InputStream is = getClass().getResourceAsStream("/maps/map1.txt");

@@ -118,8 +118,8 @@ public class Player extends Entity {
             collisionOn = false;
             gp.hChecker.CheckTile(this);
 
-            int itemIndex = gp.hChecker.checkObject(this,true);
-            pickUpObjecet(itemIndex);
+            int itemIndex = gp.hChecker.checkItem(this,true);
+            pickUpItem(itemIndex);
             
             if (!collisionOn){
                 switch(direction){
@@ -151,11 +151,22 @@ public class Player extends Entity {
         }
     }
 
-    public void pickUpObjecet(int i){
+    public void pickUpItem(int i){
         if (i != 999){
-            gp.items[i] = null; // default to dispose of item
-            //System.out.println(i);
-            keyCount ++;
+            String itemName = gp.items[i].name;
+
+            switch(itemName) {
+            case "key":
+                keyCount++;
+                gp.items[i] = null; // get rid of key
+                break;
+            case "barrier":
+                if(keyCount == 3) {
+                    gp.items[i] = null; // get rid of door only if all 3 keys collected
+                    keyCount = 0;
+                    break;
+                }
+            }
         }
 
     }

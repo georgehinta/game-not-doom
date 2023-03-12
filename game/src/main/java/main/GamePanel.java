@@ -143,7 +143,7 @@ public class GamePanel extends JPanel implements Runnable{
 
             for (int i = 0; i <items.length;i++){
                 if (items[i] != null){
-                    
+                    items[i].draw(g2, this);
                 }
             }
 

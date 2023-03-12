@@ -67,7 +67,7 @@ public class HitCheck {
         
     }
 
-    public int checkObject(Entity ent, boolean player){
+    public int checkItem(Entity ent, boolean player){
 
         int index = 999;
 
@@ -79,7 +79,7 @@ public class HitCheck {
                                                         ent.collisionBox.y + ent.y,
                                                         ent.collisionBox.width,
                                                         ent.collisionBox.height);
-                // get object's collision box
+                // get item's collision box
                 Rectangle item_collision = new Rectangle(gp.items[i].x + gp.tileSize/4, gp.items[i].y + gp.tileSize/4, 
                                                         gp.tileSize/2, gp.tileSize/2);
                 

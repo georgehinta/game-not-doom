@@ -34,6 +34,7 @@ public class GamePanel extends JPanel implements Runnable{
     public int gameState;
     public final int playState = 1;
     public final int pauseState = 2;
+    public final int victoryState = 3;
 
     // UI
     public UI ui = new UI(this);
@@ -129,9 +130,13 @@ public class GamePanel extends JPanel implements Runnable{
         }
         public void update() {
 
-            if (gameState == playState){
+            if (gameState == playState) {
                 player.update();
-            } if (gameState == pauseState){
+            } 
+            if (gameState == pauseState) {
+                // do nothing for now
+            }
+            if (gameState == victoryState) {
                 // do nothing for now
             }
 

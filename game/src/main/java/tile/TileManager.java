@@ -39,6 +39,7 @@ public class TileManager {
             tile[2] = new Tile();
             tile[2].image = ImageIO.read(getClass().getResourceAsStream("/tiles/water.png"));
             tile[2].collision = true;
+            
         }catch(IOException exc) {
             System.out.println("error opening tile file: " + exc.getMessage());
         }

@@ -3,6 +3,7 @@ package main;
 import item.Key;
 import item.Barrier;
 import item.BonusItem;
+import item.Victory;
 public class ItemSetter {
 
     GamePanel gp;
@@ -32,6 +33,12 @@ public class ItemSetter {
         gp.items[4] = new BonusItem();
         gp.items[4].x = 13 * gp.tileSize;
         gp.items[4].y = 15 * gp.tileSize;
+
+        // Victory
+        gp.items[5] = new Victory();
+        gp.items[5].x = 18 * gp.tileSize;
+        gp.items[5].y = 18 * gp.tileSize;
+
 
 
     }

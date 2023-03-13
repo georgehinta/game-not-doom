@@ -66,21 +66,36 @@ public class UI {
             // time
             playTime += (double) 1 / 60;
             g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, 46);
-        } if (gp.gameState == gp.pauseState){
+        } 
+        if (gp.gameState == gp.pauseState) {
+            if(g2.getColor() == Color.white) {
+                g2.setColor(Color.black);
+            }
+            else {
+                g2.setColor(Color.white);
+            }
             pauseScreen();
+        }
+        if (gp.gameState == gp.victoryState) {
+            victoryScreen();
         }
     }
 
     public void pauseScreen(){
         String text = "PAUSED";
         int x = alignTextCenter(text);
-
-        
         int y = gp.screenHeight/2;
         g2.drawString(text,x,y);
-        
     }
     
+    public void victoryScreen() {
+        g2.setColor(Color.black);
+        String text = "VICTORY!";
+        int x = alignTextCenter(text);
+        int y = gp.screenHeight/2;
+        g2.drawString(text,x,y);
+    }
+
     /**
      * equivalent function to video's getXforCenteredText
      * @param text

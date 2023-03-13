@@ -7,7 +7,7 @@ import main.GamePanel;
 public class Item{
 
     public BufferedImage image;
-    public static BufferedImage image2;
+    public BufferedImage image2;
 
     public String name;
     public boolean collision = false;

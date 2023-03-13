@@ -43,9 +43,9 @@ public class UI {
                 e.printStackTrace();
             }
         }
-       /* Item health = new Health();
-        health_full = Health.image;
-        health_empty = Health.image2; */
+        Item health = new Health(gp);
+        health_full = health.image;
+        health_empty = health.image2;
 
 
 
@@ -93,18 +93,18 @@ public class UI {
     }
 
     // ADD THIS INSIDE 'GAMESTATE == PLAYSTATE ONCE IMPLEMENETED
-    /*  public void drawPlayerLife() {
+     public void drawPlayerLife() {
 
             int x = gp.tileSize/2;
             int y = gp.tileSize/2;
             int i = 0;
             while( i < gp.player.maxLife/2) {
             }
-                g2.drawImage(health_empty, x,y,null);
+                g2.drawImage(health_empty, x,y, gp.tileSize, gp.tileSize, null);
                 i++;
                 x += gp.tileSize;
 
-            } */
+            }
         }
 
 

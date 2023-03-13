@@ -168,9 +168,9 @@ public class Player extends Entity {
 
 
             case "barrier":
-                if(keyCount == 3) {
+                if(keyCount >= 3) {
                 gp.items[i] = null; // get rid of door only if all 3 keys collected
-                keyCount = 0;
+                keyCount = keyCount-3;
             }
             break;
 

@@ -50,9 +50,6 @@ public class UI {
         health_empty = health.image2;
         health_half = health.image3;
 
-
-
-
     }
 
     public void draw(Graphics2D g2) {
@@ -60,11 +57,10 @@ public class UI {
         this.g2=g2;
         g2.setFont(arial_40);
         g2.setColor(Color.white);
+        g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
+        g2.drawString("x " + gp.player.keyCount, 70, 46);
+        drawPlayerLife();
         if (gp.gameState == gp.playState){
-
-            g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
-            g2.drawString("x " + gp.player.keyCount, 70, 46);
-             drawPlayerLife();
             // time
             playTime += (double) 1 / 60;
             g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, 46);
@@ -81,6 +77,9 @@ public class UI {
         if (gp.gameState == gp.victoryState) {
             victoryScreen();
         }
+        if (gp.gameState == gp.gameOverState) {
+            gameOverScreen();
+        }
     }
 
     public void pauseScreen(){
@@ -93,6 +92,14 @@ public class UI {
     public void victoryScreen() {
         g2.setColor(Color.black);
         String text = "VICTORY!";
+        int x = alignTextCenter(text);
+        int y = gp.screenHeight/2;
+        g2.drawString(text,x,y);
+    }
+
+    public void gameOverScreen() {
+        g2.setColor(Color.red);
+        String text = "GAME OVER";
         int x = alignTextCenter(text);
         int y = gp.screenHeight/2;
         g2.drawString(text,x,y);

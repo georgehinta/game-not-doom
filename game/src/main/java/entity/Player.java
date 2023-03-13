@@ -177,6 +177,11 @@ public class Player extends Entity {
                 gp.gameState = gp.victoryState;
                 break;
 
+            case "trap":
+                this.life -=  2;
+                gp.items[i] = null;
+                break;
+
             case "BonusItem":
                 keyCount += 3;
                 gp.items[i] = null;

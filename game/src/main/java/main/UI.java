@@ -18,7 +18,7 @@ public class UI {
     Graphics2D g2;
     Font arial_40;
     BufferedImage keyImage;
-    BufferedImage health_full, health_empty;
+    BufferedImage health_full, health_empty, health_half;
     double playTime;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
     public UI(GamePanel gp) {
@@ -43,10 +43,12 @@ public class UI {
                 e.printStackTrace();
             }
         }
+
+        // Set up health UI
         Item health = new Health(gp);
         health_full = health.image;
         health_empty = health.image2;
-
+        health_half = health.image3;
 
 
 
@@ -113,13 +115,29 @@ public class UI {
             int x = gp.tileSize*3;
             int y = gp.tileSize/4;
             int i = 0;
+            // Set up empty life icons
             while( i < gp.player.maxLife/2) {
 
-                g2.drawImage(health_empty, x,y, gp.tileSize, gp.tileSize, null);
+                g2.drawImage(health_empty, x, y, gp.tileSize, gp.tileSize, null);
                 i++;
                 x += gp.tileSize;
-
             }
+            // Resetting x,y,i
+             x = gp.tileSize*3;
+             y = gp.tileSize/4;
+            i = 0;
+            // Display current Life - draw over empty life icons
+            while (i < gp.player.life) {
+                g2.drawImage(health_half, x,y, gp.tileSize, gp.tileSize,null);
+                i++;
+                if (i < gp.player.life) {
+                    g2.drawImage(health_full, x,y, gp.tileSize, gp.tileSize, null);
+                }
+                i++;
+                x += gp.tileSize;
+            }
+
+
         }
 
     }

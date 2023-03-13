@@ -164,16 +164,21 @@ public class Player extends Entity {
                 break;
 
 
-                case "barrier":
+            case "barrier":
                 if(keyCount == 3) {
-                    gp.items[i] = null; // get rid of door only if all 3 keys collected
-                    keyCount = 0;
+                gp.items[i] = null; // get rid of door only if all 3 keys collected
+                keyCount = 0;
+            }
+            break;
 
-                }
+            case "BonusItem":
+                keyCount += 3;
+                gp.items[i] = null;
+                break;
 
-                }
             }
         }
+    }
 
 
 

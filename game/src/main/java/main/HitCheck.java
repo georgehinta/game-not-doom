@@ -124,7 +124,7 @@ public class HitCheck {
                     case "right":
                         ent_collision.x += ent.speed;
                         if (ent_collision.intersects(item_collision)){
-                            //System.out.println("right collision!");
+                            // System.out.println("right collision!");
                             if (gp.items[i].collision){
                                 ent.collisionOn = true;
                             }

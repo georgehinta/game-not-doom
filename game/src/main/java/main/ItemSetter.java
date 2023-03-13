@@ -2,8 +2,7 @@ package main;
 
 import item.Key;
 import item.Barrier;
-import main.GamePanel;
-
+import item.BonusItem;
 public class ItemSetter {
 
     GamePanel gp;
@@ -28,5 +27,12 @@ public class ItemSetter {
         gp.items[3] = new Barrier();
         gp.items[3].x = 18 * gp.tileSize;
         gp.items[3].y = 17 * gp.tileSize;
+
+        // Bonus item
+        gp.items[4] = new BonusItem();
+        gp.items[4].x = 13 * gp.tileSize;
+        gp.items[4].y = 15 * gp.tileSize;
+
+
     }
 }

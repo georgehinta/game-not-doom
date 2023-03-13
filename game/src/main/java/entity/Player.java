@@ -13,7 +13,9 @@ public class Player extends Entity {
     GamePanel gp;
     KeyHandler keyH;
 
-    int keyCount = 0;
+    public int keyCount = 0;
+
+    int bonusItemCount = 0;
 
     public Player(GamePanel gp, KeyHandler keyH) {
 
@@ -160,16 +162,21 @@ public class Player extends Entity {
                 keyCount++;
                 gp.items[i] = null; // get rid of key
                 break;
-            case "barrier":
+
+
+                case "barrier":
                 if(keyCount == 3) {
                     gp.items[i] = null; // get rid of door only if all 3 keys collected
                     keyCount = 0;
-                    break;
+
+                }
+
                 }
             }
         }
 
-    }
+
+
 
     public void draw(Graphics2D g2) {
 

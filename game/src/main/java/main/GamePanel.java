@@ -23,12 +23,17 @@ public class GamePanel extends JPanel implements Runnable{
     int FPS = 60;
 
     public TileManager tileM = new TileManager(this);
-    KeyHandler keyH = new KeyHandler();
+    KeyHandler keyH = new KeyHandler(this);
     Thread gameThread;
-    public HitCheck hChecker = new HitCheck(this);
-    Player player = new Player(this,keyH);
     public ItemSetter iSetter = new ItemSetter(this);
+    public HitCheck hChecker = new HitCheck(this);
+    
+    Player player = new Player(this,keyH);
     public Item items[] = new Item[10];
+
+    public int gameState;
+    public final int playState = 1;
+    public final int pauseState = 2;
 
     // UI
     public UI ui = new UI(this);
@@ -47,6 +52,7 @@ public class GamePanel extends JPanel implements Runnable{
     public void setUpGame(){
 
         iSetter.setItems();
+        gameState = playState;
 
     }
     public void startGameThread(){
@@ -123,7 +129,11 @@ public class GamePanel extends JPanel implements Runnable{
         }
         public void update() {
 
-            player.update();
+            if (gameState == playState){
+                player.update();
+            } if (gameState == pauseState){
+                // do nothing for now
+            }
 
         }
 

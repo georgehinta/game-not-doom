@@ -58,12 +58,38 @@ public class UI {
         this.g2=g2;
         g2.setFont(arial_40);
         g2.setColor(Color.white);
-        g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
-        g2.drawString("x " + gp.player.keyCount, 70, 46);
-        // drawPlayerLife();
-        // time
-        playTime += (double) 1 / 60;
-        g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, 46);
+        if (gp.gameState == gp.playState){
+
+            g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
+            g2.drawString("x " + gp.player.keyCount, 70, 46);
+            // drawPlayerLife();
+            // time
+            playTime += (double) 1 / 60;
+            g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, 46);
+        } if (gp.gameState == gp.pauseState){
+            pauseScreen();
+        }
+    }
+
+    public void pauseScreen(){
+        String text = "PAUSED";
+        int x = alignTextCenter(text);
+
+        
+        int y = gp.screenHeight/2;
+        g2.drawString(text,x,y);
+        
+    }
+    
+    /**
+     * equivalent function to video's getXforCenteredText
+     * @param text
+     * @return
+     */
+    public int alignTextCenter(String text){
+        
+        int length = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+        return gp.screenWidth/2 - length/2;
     }
 
     // ADD THIS INSIDE 'GAMESTATE == PLAYSTATE ONCE IMPLEMENETED

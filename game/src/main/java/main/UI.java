@@ -9,11 +9,15 @@ import java.awt.Graphics2D;
 import java.io.File;
 import java.io.IOException;
 import java.text.DecimalFormat;
+import item.Health;
+import item.*;
 
 public class UI {
     GamePanel gp;
+    Graphics2D g2;
     Font arial_40;
     BufferedImage keyImage;
+    BufferedImage health_full, health_empty;
     double playTime;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
     public UI(GamePanel gp) {
@@ -24,22 +28,44 @@ public class UI {
             keyImage = ImageIO.read(new File("game/src/main/resources/objects/key.png"));
         }catch(IOException e) {
             e.printStackTrace();
+
         }
+       Item health = new Health();
+        health_full = Health.image;
+        health_empty = Health.image2;
+
+
+
+
+
     }
 
     public void draw(Graphics2D g2) {
-    // TO ADD ONCE WE HAVE IMPLEMENTED OBJECTS/KEYS/HEALTH
+        // TO ADD ONCE WE HAVE IMPLEMENTED OBJECTS/KEYS/HEALTH
+        this.g2=g2;
         g2.setFont(arial_40);
         g2.setColor(Color.white);
-        g2.drawImage(keyImage, gp.tileSize/2, gp.tileSize/5, gp.tileSize, gp.tileSize, null);
-        g2.drawString("x "+ gp.player.keyCount , 70,46);
-
+        g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
+        g2.drawString("x " + gp.player.keyCount, 70, 46);
+        // drawPlayerLife();
         // time
-
-        playTime +=(double)1/60;
-        g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize*15, 46);
-
-
-
+        playTime += (double) 1 / 60;
+        g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, 46);
     }
-}
+
+    // ADD THIS INSIDE 'GAMESTATE == PLAYSTATE ONCE IMPLEMENETED
+    /*  public void drawPlayerLife() {
+
+            int x = gp.tileSize/2;
+            int y = gp.tileSize/2;
+            int i = 0;
+            while( i < gp.player.maxLife/2) {
+            }
+                g2.drawImage(health_empty, x,y,null);
+                i++;
+                x += gp.tileSize;
+
+            } */
+        }
+
+

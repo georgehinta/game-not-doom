@@ -6,7 +6,9 @@ import main.GamePanel;
 
 public class Item{
 
-    public BufferedImage image;
+    public static BufferedImage image, image2;
+
+
     public String name;
     public boolean collision = false;
     public int x, y; 

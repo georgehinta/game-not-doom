@@ -18,4 +18,7 @@ public class Entity {
     public Rectangle collisionBox;
     public boolean collisionOn = false;
 
+    // Character Status
+    public int maxLife;
+    public int life;
 }

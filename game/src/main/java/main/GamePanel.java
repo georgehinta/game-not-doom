@@ -30,8 +30,6 @@ public class GamePanel extends JPanel implements Runnable{
     public ItemSetter iSetter = new ItemSetter(this);
     public Item items[] = new Item[10];
 
-
-
     // UI
     public UI ui = new UI(this);
 
@@ -137,13 +135,14 @@ public class GamePanel extends JPanel implements Runnable{
 
             tileM.draw(g2);
 
-            if (items[0] != null){
+            /* if (items[0] != null){
                 items[0].draw(g2, this);
-            }
+            } */
 
             for (int i = 0; i <items.length;i++){
                 if (items[i] != null){
                     items[i].draw(g2, this);
+
                 }
             }
 

@@ -9,6 +9,7 @@ import java.awt.Graphics2D;
 import java.io.File;
 import java.io.IOException;
 import java.text.DecimalFormat;
+import java.lang.Boolean;
 import item.Health;
 import item.*;
 
@@ -24,11 +25,23 @@ public class UI {
         this.gp = gp;
         arial_40 = new Font("Arial", Font.PLAIN, 40);
         // To display key image
+        Boolean david_import_failed = false;
+         
         try {
             keyImage = ImageIO.read(new File("game/src/main/resources/objects/key.png"));
         }catch(IOException e) {
-            e.printStackTrace();
-
+            //e.printStackTrace();
+            System.out.println("david's implementation failed, going over to og implementation");
+            david_import_failed = true;
+        }
+        if (david_import_failed){
+            
+            try{
+                keyImage = ImageIO.read(getClass().getResourceAsStream("/objects/key.png"));
+            } catch (IOException e){
+                System.out.println("problem loading key image");
+                e.printStackTrace();
+            }
         }
        Item health = new Health();
         health_full = Health.image;

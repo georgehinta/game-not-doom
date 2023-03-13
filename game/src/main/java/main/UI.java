@@ -43,9 +43,9 @@ public class UI {
                 e.printStackTrace();
             }
         }
-       Item health = new Health();
+       /* Item health = new Health();
         health_full = Health.image;
-        health_empty = Health.image2;
+        health_empty = Health.image2; */
 
 
 

@@ -62,7 +62,7 @@ public class UI {
 
             g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
             g2.drawString("x " + gp.player.keyCount, 70, 46);
-            // drawPlayerLife();
+             drawPlayerLife();
             // time
             playTime += (double) 1 / 60;
             g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, 46);
@@ -95,16 +95,18 @@ public class UI {
     // ADD THIS INSIDE 'GAMESTATE == PLAYSTATE ONCE IMPLEMENETED
      public void drawPlayerLife() {
 
-            int x = gp.tileSize/2;
-            int y = gp.tileSize/2;
+            int x = gp.tileSize*3;
+            int y = gp.tileSize/4;
             int i = 0;
             while( i < gp.player.maxLife/2) {
-            }
+
                 g2.drawImage(health_empty, x,y, gp.tileSize, gp.tileSize, null);
                 i++;
                 x += gp.tileSize;
-
+                if (i < )
             }
         }
+
+    }
 
 

@@ -103,7 +103,7 @@ public class UI {
                 g2.drawImage(health_empty, x,y, gp.tileSize, gp.tileSize, null);
                 i++;
                 x += gp.tileSize;
-                if (i < )
+
             }
         }
 

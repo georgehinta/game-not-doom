@@ -9,6 +9,8 @@ import javax.swing.JPanel;
 import java.awt.*;
 import entity.Entity;
 import enemy.Enemy_Spider;
+import java.util.*;
+import java.util.function.Supplier;
 
 /**
  * GamePanel class - subclass of JPanel and works as the games 'screen'
@@ -185,6 +187,13 @@ public class Screen extends JPanel implements Runnable{
             g2.dispose();
 
 
+        }
+
+        public int[] getPlayerCoord(){
+            int arr[] = new int[2];
+            arr[0] = player.x;
+            arr[1] = player.y;
+            return arr;
         }
     }
 

@@ -80,26 +80,40 @@ public class Enemy_Spider extends Entity{
     }
 
     /**
-     * equivalent to RyiSnow's Mon_GreenSLime's set Action
+     * decides the spider's next move
      */
     public void nextMove(){
 
         frameCounter ++;
 
-        if (frameCounter == 120){
-
-            Random random = new Random();
-            int i = random.nextInt(100)+1;
-
-            if (i <=25 ){
-                direction = "up";
-            } if ( i > 25 && i <= 50){
-                direction = "left";
-            } if (i > 50 && i <= 75){
+        if (frameCounter == 3){
+            
+            int[] playerCoord = gp.getPlayerCoord();
+            if (playerCoord[0] - x > gp.tileSize/2){
                 direction = "right";
-            } if (i > 75 && i <= 100){
-                direction = "down";
             } 
+            if (x - playerCoord[0] > gp.tileSize/2){
+                direction = "left";
+            }if (playerCoord[1] - y > gp.tileSize/2){
+                direction = "down";
+            } if (y - playerCoord[1] > gp.tileSize/2){
+                direction = "up";
+            } 
+            /*
+             * 
+             Random random = new Random();
+             int i = random.nextInt(100)+1;
+             
+             if (i <=25 ){
+                 direction = "up";
+                } if ( i > 25 && i <= 50){
+                    direction = "left";
+                } if (i > 50 && i <= 75){
+                    direction = "right";
+                } if (i > 75 && i <= 100){
+                    direction = "down";
+                } 
+                */
             frameCounter = 0;
         }
     }

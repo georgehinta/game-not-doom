@@ -3,6 +3,9 @@ package entity;
 import main.GamePanel;
 import main.KeyHandler;
 import javax.imageio.ImageIO;
+
+import item.Health;
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -12,7 +15,6 @@ public class Player extends Entity {
 
     GamePanel gp;
     KeyHandler keyH;
-
     public int keyCount = 0;
     public int Score = 0;
 
@@ -22,6 +24,8 @@ public class Player extends Entity {
 
         this.gp = gp;
         this.keyH = keyH;
+
+        name = "player";
 
         collisionBox = new Rectangle(gp.tileSize/6,gp.tileSize/3, gp.tileSize*2/3, gp.tileSize*2/3); // adjust as we go
         //////////////////
@@ -123,12 +127,15 @@ public class Player extends Entity {
             // checking for collidable boxes in direction of travel
             collisionOn = false;
             gp.hChecker.CheckTile(this);
-
+            Boolean hitTile = collisionOn;
             int itemIndex = gp.hChecker.checkItem(this,true);
             pickUpItem(itemIndex);
 
             for (int i = 0; i < gp.enemy.length; i ++){
                 gp.hChecker.checkEnt(this, gp.enemy[i]);
+            }
+            if (collisionOn && !hitTile){
+                life = 0;
             }
             
             if (!collisionOn){

@@ -149,6 +149,8 @@ public class HitCheck {
                                                       ent2.collisionBox.y + ent2.y,
                                                       ent2.collisionBox.width,
                                                       ent2.collisionBox.height);
+
+            //System.out.println(ent1.name + ent2.name);
             
             switch(ent1.direction){
                 case "up":

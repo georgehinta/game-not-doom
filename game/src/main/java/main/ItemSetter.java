@@ -5,12 +5,19 @@ import item.Barrier;
 import item.BonusItem;
 import item.Victory;
 import item.Trap;
+import enemy.Enemy_Spider;
 public class ItemSetter {
 
     GamePanel gp;
 
     public ItemSetter(GamePanel gp){
         this.gp = gp;
+    }
+
+    public void setEnemies(){
+        gp.enemy[0] = new Enemy_Spider(gp);
+        gp.enemy[0].x = 4 *gp.tileSize;
+        gp.enemy[0].y = 4 *gp.tileSize;
     }
     
     public void setItems(){

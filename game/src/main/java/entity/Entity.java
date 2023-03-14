@@ -3,11 +3,17 @@ package entity;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
+import javax.imageio.ImageIO;
+import java.io.IOException;
+import java.io.File;
 
 public class Entity {
 
     public int x,y;
     public int speed;
+
+    public String name;
+
 
     public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2;
     public String direction;
@@ -21,4 +27,28 @@ public class Entity {
     // Character Status
     public int maxLife;
     public int life;
+
+    public BufferedImage setImage(String imageName) {
+        int worked = 1;
+        BufferedImage image = null;
+        try {
+            image = ImageIO.read(getClass().getResourceAsStream(imageName + ".png"));
+        } catch (IOException exc) {
+            System.out.println("Error opening player file: " + exc.getMessage());
+            worked = 0;
+        } if (worked == 0){
+            try {
+                /*
+                 left2 = ImageIO.read(new File("game/src/main/resources/player/playerLeft2.png"));
+                 */
+                image = ImageIO.read(new File("game/src/main/resources/" + imageName + ".png"));
+    
+            } catch (IOException exc) {
+                System.out.println("backup plan failed, David's problem: " + exc.getMessage());
+            } 
+        }
+
+        return image;
+
+    }
 }

@@ -7,6 +7,9 @@ import tile.TileManager;
 
 import javax.swing.JPanel;
 import java.awt.*;
+import entity.Entity;
+import enemy.Enemy_Spider;
+
 
 public class GamePanel extends JPanel implements Runnable{
     //Screen settings
@@ -30,6 +33,7 @@ public class GamePanel extends JPanel implements Runnable{
     
     Player player = new Player(this,keyH);
     public Item items[] = new Item[10];
+    public Enemy_Spider enemy[] = new Enemy_Spider[20];
 
     public int gameState;
     public final int playState = 1;
@@ -54,6 +58,7 @@ public class GamePanel extends JPanel implements Runnable{
     public void setUpGame(){
 
         iSetter.setItems();
+        iSetter.setEnemies();
         gameState = playState;
 
     }
@@ -165,6 +170,12 @@ public class GamePanel extends JPanel implements Runnable{
                 if (items[i] != null){
                     items[i].draw(g2, this);
 
+                }
+            }
+
+            for (int i = 0; i < enemy.length; i++){
+                if (enemy[i] != null){
+                    enemy[i].draw(g2);
                 }
             }
 

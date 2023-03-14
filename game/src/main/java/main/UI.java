@@ -61,13 +61,10 @@ public class UI {
         g2.drawString("x " + gp.player.keyCount, 70, 46);
         drawPlayerLife();
         if (gp.gameState == gp.playState){
-<<<<<<< HEAD
 
             g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
             g2.drawString("x " + gp.player.keyCount, 70, 46);
             drawPlayerLife();
-=======
->>>>>>> 33af004e526757152337ce7372aea11c3d0691d9
             // time
             playTime += (double) 1 / 60;
             g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, 46);
@@ -131,9 +128,6 @@ public class UI {
             int i = 0;
             // Set up empty life icons
             while( i < gp.player.maxLife/2) {
-<<<<<<< HEAD
-                g2.drawImage(health_empty, x,y, gp.tileSize, gp.tileSize, null);
-=======
 
                 g2.drawImage(health_empty, x, y, gp.tileSize, gp.tileSize, null);
                 i++;
@@ -150,18 +144,12 @@ public class UI {
                 if (i < gp.player.life) {
                     g2.drawImage(health_full, x,y, gp.tileSize, gp.tileSize, null);
                 }
->>>>>>> 33af004e526757152337ce7372aea11c3d0691d9
                 i++;
                 x += gp.tileSize;
             }
 
-<<<<<<< HEAD
-    }
-}
-=======
 
         }
->>>>>>> 33af004e526757152337ce7372aea11c3d0691d9
 
     }
 

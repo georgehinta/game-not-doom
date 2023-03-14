@@ -33,7 +33,7 @@ public class GamePanel extends JPanel implements Runnable{
     
     Player player = new Player(this,keyH);
     public Item items[] = new Item[10];
-    public Enemy_Spider enemy[] = new Enemy_Spider[20];
+    public Enemy_Spider enemy[] = new Enemy_Spider[5];
 
     public int gameState;
     public final int playState = 1;
@@ -138,9 +138,16 @@ public class GamePanel extends JPanel implements Runnable{
             // game over if health == 0
             if (player.life == 0) {
                 gameState = gameOverState;
+
+                
             }
             if (gameState == playState) {
                 player.update();
+                for (int i = 0; i < enemy.length; i++){
+                    if (enemy[i] != null){
+                        enemy[i].update();
+                    }
+                }
             } 
             if (gameState == pauseState) {
                 // do nothing for now

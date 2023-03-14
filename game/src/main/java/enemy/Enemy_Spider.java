@@ -5,10 +5,14 @@ import main.GamePanel;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
+//import java.util.random.*;
+import java.util.Random;
 
 public class Enemy_Spider extends Entity{
 
     GamePanel gp;
+    private int frameCounter;
+    
 
     public Enemy_Spider(GamePanel gp){
         this.gp = gp;
@@ -17,6 +21,8 @@ public class Enemy_Spider extends Entity{
         speed = 1;
         maxLife = 4;
         life = maxLife;
+
+        direction = "up";
 
         collisionBox = new Rectangle(gp.tileSize/6,gp.tileSize/3, gp.tileSize*2/3, gp.tileSize*2/3);
 
@@ -35,8 +41,91 @@ public class Enemy_Spider extends Entity{
     }
 
     public void draw(Graphics2D g2){
-        //BufferedImage image = setImage("/enemy/enemyUp1");
-        g2.drawImage(up1, x, y, gp.tileSize, gp.tileSize, null);
+        BufferedImage image = null;
+        switch(direction) {
+            case "up":
+                if(spriteNum == 1) {
+                    image = up1;
+                }
+                if (spriteNum == 2) {
+                    image = up2;
+                }
+                break;
+            case "down":
+                if(spriteNum == 1) {
+                    image = down1;
+                }
+                if(spriteNum == 2) {
+                image = down2;
+                }
+                break;
+            case "left":
+                if(spriteNum == 1) {
+                    image = left1;
+                }
+                if(spriteNum == 2) {
+                image = left2;
+                }
+                break;
+            case "right":
+                if(spriteNum == 1) {
+                    image = right1;
+                }
+                if(spriteNum == 2) {
+                image = right2;
+                }
+                break;
+        }
+        g2.drawImage(image, x, y, gp.tileSize, gp.tileSize, null);
+    }
+
+    /**
+     * equivalent to RyiSnow's Mon_GreenSLime's set Action
+     */
+    public void nextMove(){
+
+        frameCounter ++;
+
+        if (frameCounter == 120){
+
+            Random random = new Random();
+            int i = random.nextInt(100)+1;
+
+            if (i <=25 ){
+                direction = "up";
+            } if ( i > 25 && i <= 50){
+                direction = "left";
+            } if (i > 50 && i <= 75){
+                direction = "right";
+            } if (i > 75 && i <= 100){
+                direction = "down";
+            } 
+            frameCounter = 0;
+        }
+    }
+
+    public void update(){
+        nextMove();
+        collisionOn = false;
+        gp.hChecker.CheckTile(this);
+        if (!collisionOn){
+            switch(direction){
+                case "up": y -= speed; break;
+                case "down": y += speed; break;
+                case "left": x -= speed; break;
+                case "right": x += speed;break;
+            }
+        }
+        spriteCounter++;
+            if(spriteCounter > 12) {
+                if(spriteNum == 1) {
+                    spriteNum = 2;
+                }
+                else if(spriteNum == 2) {
+                    spriteNum = 1;
+                }
+                spriteCounter = 0;
+            }
     }
 
     

@@ -129,18 +129,10 @@ public class Player extends Entity {
             
             if (!collisionOn){
                 switch(direction){
-                    case "up":
-                    y -= speed;
-                        break;
-                    case "down":
-                    y += speed;
-                        break;
-                    case "left":
-                    x -= speed;
-                        break;
-                    case "right":
-                    x += speed;
-                        break;
+                    case "up": y -= speed; break;
+                    case "down": y += speed; break;
+                    case "left": x -= speed; break;
+                    case "right": x += speed;break;
                 }
             }
 

@@ -8,7 +8,7 @@ public class Main {
         window.setResizable(false);
         window.setTitle("Tower Unlock");
         // Call GamePanel to set up screen
-        GamePanel gamePanel = new GamePanel();
+        Screen gamePanel = new Screen();
         window.add(gamePanel);
 
         window.pack();

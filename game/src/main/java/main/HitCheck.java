@@ -4,20 +4,20 @@ import javax.xml.stream.events.EntityDeclaration;
 import java.awt.*; 
 
 import entity.Entity;
-import main.GamePanel;
+import main.Screen;
 
 /**
  * equivalent to video 6 topic
  * due to not using player traking camera and world coordinate, tile counting methods are different
  */
 public class HitCheck {
-    GamePanel gp;
+    Screen gp;
     /**
      * constructor 
      * hitchecker class 
      * @param gp is gamepanel 
      */
-    public HitCheck(GamePanel gp){
+    public HitCheck(Screen gp){
         this.gp = gp;
     }
     public void CheckTile(Entity ent){
@@ -195,10 +195,12 @@ public class HitCheck {
                     
                     if (ent1.collisionOn){
                         if (ent1.name == "player"){
-                            ent1.life = 0;
+                            System.out.println("problem here");
+                            //ent1.life = 0;
                         } 
                         if (ent2.name == "player"){
-                            ent2.life = 0;
+                            System.out.println("problem here");
+                            //ent2.life = 0;
                         }
                     } 
                 }

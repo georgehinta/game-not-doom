@@ -2,7 +2,7 @@ package item;
 
 import java.awt.image.BufferedImage;
 import java.awt.*;
-import main.GamePanel;
+import main.Screen;
 /**
  * Item Superclass
  */
@@ -17,7 +17,7 @@ public class Item{
     public int x, y; 
 
 
-    public void draw(Graphics2D g2, GamePanel gp){
+    public void draw(Graphics2D g2, Screen gp){
         g2.drawImage(image, x, y, gp.tileSize, gp.tileSize, null);
     }
 }

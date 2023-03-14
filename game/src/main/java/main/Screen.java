@@ -15,7 +15,7 @@ import enemy.Enemy_Spider;
  * Instantiates classes which include item setting, collision detection, UI,
  * and user input.
  */
-public class GamePanel extends JPanel implements Runnable{
+public class Screen extends JPanel implements Runnable{
     //Screen settings
     final int originalTileSize = 16; //16x16 tile
     final int scale = 3; // should be 3;
@@ -55,7 +55,7 @@ public class GamePanel extends JPanel implements Runnable{
     public UI ui = new UI(this);
 
 
-    public GamePanel(){
+    public Screen(){
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(Color.black);

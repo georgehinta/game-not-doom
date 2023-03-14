@@ -2,13 +2,13 @@ package item;
 
 import javax.imageio.ImageIO;
 import java.io.IOException;
-import main.GamePanel;
+import main.Screen;
 /**
  * Health bar Item, load Healthbar images from resources folder
  */
 public class Health extends Item {
 
-    public Health(GamePanel gp) {
+    public Health(Screen gp) {
         name = "Health";
         try {
             image = ImageIO.read(getClass().getResourceAsStream("/player/healthIcon.png"));

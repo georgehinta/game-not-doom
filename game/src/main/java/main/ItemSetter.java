@@ -12,7 +12,7 @@ import enemy.Enemy_Spider;
  */
 public class ItemSetter {
 
-    GamePanel gp;
+    Screen gp;
 
     /**
      * Setting up random values for bonus item
@@ -21,7 +21,7 @@ public class ItemSetter {
     int int_random1 = r.nextInt(5)+10;
     int int_random2 = r.nextInt(5)+10;
     // ItemSetter constructor, which calls GamePanel
-    public ItemSetter(GamePanel gp){
+    public ItemSetter(Screen gp){
         this.gp = gp;
     }
 

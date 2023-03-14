@@ -10,7 +10,11 @@ import java.awt.*;
 import entity.Entity;
 import enemy.Enemy_Spider;
 
-
+/**
+ * GamePanel class - subclass of JPanel and works as the games 'screen'
+ * Instantiates classes which include item setting, collision detection, UI,
+ * and user input.
+ */
 public class GamePanel extends JPanel implements Runnable{
     //Screen settings
     final int originalTileSize = 16; //16x16 tile
@@ -23,16 +27,21 @@ public class GamePanel extends JPanel implements Runnable{
     public final int screenHeight = tileSize * maxScreenRow; //576 pixels
 
     //FPS - frames per second
-    int FPS = 60;
 
+    int FPS = 60;
+    // Instantiate all classes
     public TileManager tileM = new TileManager(this);
+    // User Input
     KeyHandler keyH = new KeyHandler(this);
     Thread gameThread;
+    // Set items
     public ItemSetter iSetter = new ItemSetter(this);
+    // Set collision
     public HitCheck hChecker = new HitCheck(this);
-    
+    // Set player
     Player player = new Player(this,keyH);
     public Item items[] = new Item[10];
+    // Set enemy
     public Enemy_Spider enemy[] = new Enemy_Spider[5];
 
     public int gameState;
@@ -41,7 +50,7 @@ public class GamePanel extends JPanel implements Runnable{
     public final int victoryState = 3;
     public final int gameOverState = 4;
 
-    // UI
+    // Set UI
     public UI ui = new UI(this);
 
 
@@ -54,21 +63,16 @@ public class GamePanel extends JPanel implements Runnable{
         this.setFocusable(true);
 
     }
-
     public void setUpGame(){
 
         iSetter.setItems();
         iSetter.setEnemies();
         gameState = playState;
-
     }
     public void startGameThread(){
-
         gameThread = new Thread(this);
         gameThread.start();
-
     }
-
     /*
     //SLEEP METHOD GAME LOOP
     @Override
@@ -112,20 +116,16 @@ public class GamePanel extends JPanel implements Runnable{
             int drawCount = 0;
 
             while (gameThread != null) {
-
                 currentTime = System.nanoTime();
-
                 delta += (currentTime - lastTime) / drawInterval;
                 timer += (currentTime - lastTime);
                 lastTime = currentTime;
-
                 if(delta >= 1){
                     update();
                     repaint();
                     delta--;
                     drawCount++;
                 }
-
                 if(timer >= 1000000000) {
                     System.out.println("FPS: " + drawCount);
                     drawCount = 0;
@@ -162,35 +162,25 @@ public class GamePanel extends JPanel implements Runnable{
         }
 
         public void paintComponent(Graphics g) {
-
             super.paintComponent(g);
-
             Graphics2D g2 = (Graphics2D)g;
-
             tileM.draw(g2);
-
             /* if (items[0] != null){
                 items[0].draw(g2, this);
             } */
-
             for (int i = 0; i <items.length;i++){
                 if (items[i] != null){
                     items[i].draw(g2, this);
-
                 }
             }
-
             for (int i = 0; i < enemy.length; i++){
                 if (enemy[i] != null){
                     enemy[i].draw(g2);
                 }
             }
-
             player.draw(g2);
-
             // UI
             ui.draw(g2);
-
             g2.dispose();
 
 

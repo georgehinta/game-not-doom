@@ -7,7 +7,7 @@ import entity.Entity;
 import main.GamePanel;
 
 /**
- * equivalent to video 6 topic
+ * Collision Detection class - handles player collisions with other objects.
  * due to not using player traking camera and world coordinate, tile counting methods are different
  */
 public class HitCheck {
@@ -16,6 +16,10 @@ public class HitCheck {
     public HitCheck(GamePanel gp){
         this.gp = gp;
     }
+
+    /**
+     * Collision detection method for barriers
+     */
     public void CheckTile(Entity ent){
 
         int entLeftX = ent.x + ent.collisionBox.x;
@@ -66,7 +70,9 @@ public class HitCheck {
         }
         
     }
-
+    /**
+     * Collision detection method for items (keys, traps, enemies)
+     */
     public int checkItem(Entity ent, boolean player){
 
         int index = 999;

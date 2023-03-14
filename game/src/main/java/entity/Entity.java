@@ -6,7 +6,11 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 import java.io.IOException;
 import java.io.File;
-
+/**
+ * Entity Class, manages player attributes such as position, speed, direction,
+ * collision, and health.
+ * Also loads each sprite individually from Player.java and displays it on screen
+ */
 public class Entity {
 
     public int x,y;
@@ -49,6 +53,5 @@ public class Entity {
         }
 
         return image;
-
     }
 }

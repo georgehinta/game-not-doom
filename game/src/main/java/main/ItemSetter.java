@@ -6,16 +6,21 @@ import item.BonusItem;
 import item.Victory;
 import item.Trap;
 import enemy.Enemy_Spider;
-
+/**
+ * ItemSetter class, in charge of setting all items on the board.
+ * All items have a set starting location, except for the bonus item.
+ */
 public class ItemSetter {
 
     GamePanel gp;
 
-    // Setup random value for bonus item
-
+    /**
+     * Setting up random values for bonus item
+     */
     Random r = new Random();
     int int_random1 = r.nextInt(5)+10;
     int int_random2 = r.nextInt(5)+10;
+    // ItemSetter constructor, which calls GamePanel
     public ItemSetter(GamePanel gp){
         this.gp = gp;
     }
@@ -27,6 +32,8 @@ public class ItemSetter {
     }
     
     public void setItems(){
+
+        // Keys - 3 Key tiles
         gp.items[0] = new Key();
         gp.items[0].x = 9 * gp.tileSize;
         gp.items[0].y = 14 * gp.tileSize;
@@ -43,19 +50,19 @@ public class ItemSetter {
         gp.items[3].x = 18 * gp.tileSize;
         gp.items[3].y = 17 * gp.tileSize;
 
-        // Bonus item
+        // Bonus item - 1 Bonus item tile
         gp.items[4] = new BonusItem();
         gp.items[4].x = int_random1 * gp.tileSize;
         gp.items[4].y = int_random2 * gp.tileSize;
         System.out.println(int_random1);
         System.out.println(int_random2);
 
-        // Victory
+        // Victory - 1 Victory tile
         gp.items[5] = new Victory();
         gp.items[5].x = 18 * gp.tileSize;
         gp.items[5].y = 18 * gp.tileSize;
 
-        // Trap
+        // Trap - 3 Trap tiles
         gp.items[6] = new Trap();
         gp.items[6].x = 11 * gp.tileSize;
         gp.items[6].y = 4 * gp.tileSize;

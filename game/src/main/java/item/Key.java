@@ -6,7 +6,9 @@ import javax.imageio.ImageIO;
 
 import item.Item;
 
-
+/**
+ * Key Item, load Key image from resources folder
+ */
 public class Key  extends Item{
     
     public Key(){

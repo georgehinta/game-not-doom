@@ -5,7 +5,9 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 import item.Item;
-
+/**
+ * Trap Item, load Trap image from resources folder
+ */
 
 public class Trap  extends Item{
     

@@ -8,6 +8,13 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Player Class, manage all values/attributes the player may contain such
+ * as health, number of keys, number of bonus items
+ * Also manages collision (with barriers and enemies) as well as collection
+ * of items.
+ */
+
 public class Player extends Entity {
 
     GamePanel gp;

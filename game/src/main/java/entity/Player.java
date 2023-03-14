@@ -14,6 +14,7 @@ public class Player extends Entity {
     KeyHandler keyH;
 
     public int keyCount = 0;
+    public int Score = 0;
 
     int bonusItemCount = 0;
 
@@ -163,6 +164,7 @@ public class Player extends Entity {
             switch(itemName) {
             case "key":
                 keyCount++;
+                Score += 50;
                 gp.items[i] = null; // get rid of key
                 break;
 
@@ -184,6 +186,7 @@ public class Player extends Entity {
 
             case "BonusItem":
                 keyCount += 3;
+                Score += 100;
                 gp.items[i] = null;
                 break;
 

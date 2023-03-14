@@ -99,6 +99,9 @@ public class UI {
         int x = alignTextCenter(text);
         int y = gp.screenHeight/2;
         g2.drawString(text,x,y);
+        g2.drawString("Time:" + dFormat.format(playTime), 390, 530);
+        g2.drawString("Score: " + gp.player.Score, 390,580);
+
     }
 
     public void gameOverScreen() {

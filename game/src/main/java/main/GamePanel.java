@@ -31,7 +31,7 @@ public class GamePanel extends JPanel implements Runnable{
     public ItemSetter iSetter = new ItemSetter(this);
     public HitCheck hChecker = new HitCheck(this);
     
-    Player player = new Player(this,keyH);
+    public Player player = new Player(this,keyH);
     public Item items[] = new Item[10];
     public Enemy_Spider enemy[] = new Enemy_Spider[5];
 

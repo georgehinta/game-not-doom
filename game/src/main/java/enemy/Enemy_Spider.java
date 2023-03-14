@@ -108,6 +108,7 @@ public class Enemy_Spider extends Entity{
         nextMove();
         collisionOn = false;
         gp.hChecker.CheckTile(this);
+        gp.hChecker.checkEnt(this, gp.player);
         if (!collisionOn){
             switch(direction){
                 case "up": y -= speed; break;

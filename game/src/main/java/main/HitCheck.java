@@ -68,12 +68,9 @@ public class HitCheck {
     }
 
     public int checkItem(Entity ent, boolean player){
-
         int index = 999;
-
         for (int i = 0; i <gp.items.length; i++){
             if (gp.items[i] != null){
-
                 // get entity's collision box
                 Rectangle ent_collision = new Rectangle(ent.collisionBox.x + ent.x,
                                                         ent.collisionBox.y + ent.y,
@@ -83,7 +80,6 @@ public class HitCheck {
                 Rectangle item_collision = new Rectangle(gp.items[i].x + gp.tileSize/4, gp.items[i].y + gp.tileSize/4, 
                                                         gp.tileSize/2, gp.tileSize/2);
                 
-
                 switch(ent.direction){
                     case "up":
                         ent_collision.y -= ent.speed;
@@ -140,5 +136,53 @@ public class HitCheck {
         }
 
         return index;
+    }
+    public void checkEnt(Entity ent1, Entity ent2){
+        if (ent2 != null){
+            // get entity's collision box
+            Rectangle ent_collision = new Rectangle(ent1.collisionBox.x + ent1.x,
+                                                    ent1.collisionBox.y + ent1.y,
+                                                    ent1.collisionBox.width,
+                                                    ent1.collisionBox.height);
+             // get item's collision box
+             Rectangle ent2_collision = new Rectangle(ent2.collisionBox.x + ent2.x,
+                                                      ent2.collisionBox.y + ent2.y,
+                                                      ent2.collisionBox.width,
+                                                      ent2.collisionBox.height);
+            
+            switch(ent1.direction){
+                case "up":
+                    ent_collision.y -= ent1.speed;
+                    if (ent_collision.intersects(ent2_collision)){
+                        //System.out.println("up collision!");
+                            ent1.collisionOn = true;
+                        }
+                        break;
+                    case "down":
+                        ent_collision.y += ent1.speed;
+                        if (ent_collision.intersects(ent2_collision)){
+                            //System.out.println("down collision!");
+                            ent1.collisionOn = true;
+                        }
+                        break;
+                    case "left":
+                        ent_collision.x -= ent1.speed;
+                        if (ent_collision.intersects(ent2_collision)){
+                            //System.out.println("left collision!");
+                            ent1.collisionOn = true;
+                        }
+                        break;
+                    case "right":
+                        ent_collision.x += ent1.speed;
+                        if (ent_collision.intersects(ent2_collision)){
+                            ent1.collisionOn = true;
+                        }
+                        break;
+
+                }
+
+            }
+        
+
     }
 }

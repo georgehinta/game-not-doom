@@ -3,6 +3,8 @@ package main;
 import item.Key;
 import item.Barrier;
 import item.BonusItem;
+import item.Victory;
+import item.Trap;
 public class ItemSetter {
 
     GamePanel gp;
@@ -33,6 +35,22 @@ public class ItemSetter {
         gp.items[4].x = 13 * gp.tileSize;
         gp.items[4].y = 15 * gp.tileSize;
 
+        // Victory
+        gp.items[5] = new Victory();
+        gp.items[5].x = 18 * gp.tileSize;
+        gp.items[5].y = 18 * gp.tileSize;
 
+        // Trap
+        gp.items[6] = new Trap();
+        gp.items[6].x = 11 * gp.tileSize;
+        gp.items[6].y = 4 * gp.tileSize;
+
+        gp.items[7] = new Trap();
+        gp.items[7].x = 12 * gp.tileSize;
+        gp.items[7].y = 4 * gp.tileSize;
+
+        gp.items[8] = new Trap();
+        gp.items[8].x = 10 * gp.tileSize;
+        gp.items[8].y = 17 * gp.tileSize;
     }
 }

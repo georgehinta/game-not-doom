@@ -18,7 +18,7 @@ public class UI {
     Graphics2D g2;
     Font arial_40;
     BufferedImage keyImage;
-    BufferedImage health_full, health_empty;
+    BufferedImage health_full, health_empty, health_half;
     double playTime;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
     public UI(GamePanel gp) {
@@ -43,13 +43,12 @@ public class UI {
                 e.printStackTrace();
             }
         }
+
+        // Set up health UI
         Item health = new Health(gp);
         health_full = health.image;
         health_empty = health.image2;
-
-
-
-
+        health_half = health.image3;
 
     }
 
@@ -58,29 +57,61 @@ public class UI {
         this.g2=g2;
         g2.setFont(arial_40);
         g2.setColor(Color.white);
+        g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
+        g2.drawString("x " + gp.player.keyCount, 70, 46);
+        drawPlayerLife();
         if (gp.gameState == gp.playState){
+<<<<<<< HEAD
 
             g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
             g2.drawString("x " + gp.player.keyCount, 70, 46);
             drawPlayerLife();
+=======
+>>>>>>> 33af004e526757152337ce7372aea11c3d0691d9
             // time
             playTime += (double) 1 / 60;
             g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, 46);
-        } if (gp.gameState == gp.pauseState){
+        } 
+        if (gp.gameState == gp.pauseState) {
+            if(g2.getColor() == Color.white) {
+                g2.setColor(Color.black);
+            }
+            else {
+                g2.setColor(Color.white);
+            }
             pauseScreen();
+        }
+        if (gp.gameState == gp.victoryState) {
+            victoryScreen();
+        }
+        if (gp.gameState == gp.gameOverState) {
+            gameOverScreen();
         }
     }
 
     public void pauseScreen(){
         String text = "PAUSED";
         int x = alignTextCenter(text);
-
-        
         int y = gp.screenHeight/2;
         g2.drawString(text,x,y);
-        
     }
     
+    public void victoryScreen() {
+        g2.setColor(Color.black);
+        String text = "VICTORY!";
+        int x = alignTextCenter(text);
+        int y = gp.screenHeight/2;
+        g2.drawString(text,x,y);
+    }
+
+    public void gameOverScreen() {
+        g2.setColor(Color.red);
+        String text = "GAME OVER";
+        int x = alignTextCenter(text);
+        int y = gp.screenHeight/2;
+        g2.drawString(text,x,y);
+    }
+
     /**
      * equivalent function to video's getXforCenteredText
      * @param text
@@ -95,16 +126,43 @@ public class UI {
     // ADD THIS INSIDE 'GAMESTATE == PLAYSTATE ONCE IMPLEMENETED
      public void drawPlayerLife() {
 
-            int x = gp.tileSize/2;
-            int y = gp.tileSize/2;
+            int x = gp.tileSize*3;
+            int y = gp.tileSize/4;
             int i = 0;
+            // Set up empty life icons
             while( i < gp.player.maxLife/2) {
+<<<<<<< HEAD
                 g2.drawImage(health_empty, x,y, gp.tileSize, gp.tileSize, null);
+=======
+
+                g2.drawImage(health_empty, x, y, gp.tileSize, gp.tileSize, null);
+                i++;
+                x += gp.tileSize;
+            }
+            // Resetting x,y,i
+             x = gp.tileSize*3;
+             y = gp.tileSize/4;
+            i = 0;
+            // Display current Life - draw over empty life icons
+            while (i < gp.player.life) {
+                g2.drawImage(health_half, x,y, gp.tileSize, gp.tileSize,null);
+                i++;
+                if (i < gp.player.life) {
+                    g2.drawImage(health_full, x,y, gp.tileSize, gp.tileSize, null);
+                }
+>>>>>>> 33af004e526757152337ce7372aea11c3d0691d9
                 i++;
                 x += gp.tileSize;
             }
 
+<<<<<<< HEAD
     }
 }
+=======
+
+        }
+>>>>>>> 33af004e526757152337ce7372aea11c3d0691d9
+
+    }
 
 

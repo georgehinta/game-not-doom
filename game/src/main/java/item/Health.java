@@ -10,6 +10,7 @@ public class Health extends Item {
         try {
             image = ImageIO.read(getClass().getResourceAsStream("/player/healthIcon.png"));
             image2 = ImageIO.read(getClass().getResourceAsStream("/player/healthIconEmpty.png"));
+            image3 = ImageIO.read(getClass().getResourceAsStream("/player/healthIconHalf.png"));
 
 
         } catch (IOException e) {

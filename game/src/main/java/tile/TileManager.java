@@ -1,5 +1,5 @@
 package tile;
-import main.GamePanel;
+import main.Screen;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -11,11 +11,11 @@ import java.io.InputStreamReader;
 
 public class TileManager {
 
-    GamePanel gp;
+    Screen gp;
     public Tile[] tile;
     public int mapTileNum[][];
 
-    public TileManager(GamePanel gp) {
+    public TileManager(Screen gp) {
 
         this.gp = gp;
         tile = new Tile[10];

@@ -1,7 +1,7 @@
 package enemy;
 
 import entity.Entity;
-import main.GamePanel;
+import main.Screen;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
@@ -10,11 +10,11 @@ import java.util.Random;
 
 public class Enemy_Spider extends Entity{
 
-    GamePanel gp;
+    Screen gp;
     private int frameCounter;
     
 
-    public Enemy_Spider(GamePanel gp){
+    public Enemy_Spider(Screen gp){
         this.gp = gp;
 
         name = "spider";

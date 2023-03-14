@@ -1,6 +1,6 @@
 package entity;
 
-import main.GamePanel;
+import main.Screen;
 import main.KeyHandler;
 import javax.imageio.ImageIO;
 
@@ -20,14 +20,14 @@ import java.io.IOException;
 
 public class Player extends Entity {
 
-    GamePanel gp;
+    Screen gp;
     KeyHandler keyH;
     public int keyCount = 0;
     public int Score = 0;
 
     int bonusItemCount = 0;
 
-    public Player(GamePanel gp, KeyHandler keyH) {
+    public Player(Screen gp, KeyHandler keyH) {
 
         this.gp = gp;
         this.keyH = keyH;
@@ -134,13 +134,16 @@ public class Player extends Entity {
             // checking for collidable boxes in direction of travel
             collisionOn = false;
             gp.hChecker.CheckTile(this);
-            Boolean hitTile = collisionOn;
             int itemIndex = gp.hChecker.checkItem(this,true);
             pickUpItem(itemIndex);
 
             for (int i = 0; i < gp.enemy.length; i ++){
                 gp.hChecker.checkEnt(this, gp.enemy[i]);
             }
+<<<<<<< HEAD
+=======
+            
+>>>>>>> 1cc74e1b87a98b3e1bf1979fe92a02a504c57c26
             
             if (!collisionOn){
                 switch(direction){

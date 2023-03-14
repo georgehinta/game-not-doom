@@ -17,14 +17,14 @@ import item.*;
  * Also handles victory screen and game over screen.
  * */
 public class UI {
-    GamePanel gp;
+    Screen gp;
     Graphics2D g2;
     Font arial_40;
     BufferedImage keyImage;
     BufferedImage health_full, health_empty, health_half;
     double playTime;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
-    public UI(GamePanel gp) {
+    public UI(Screen gp) {
         this.gp = gp;
         arial_40 = new Font("Arial", Font.PLAIN, 40);
         // To display key image

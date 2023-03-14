@@ -7,8 +7,8 @@ public class Main {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false);
         window.setTitle("Tower Unlock");
-        // Call GamePanelx to set up screen
-        GamePanel gamePanel = new GamePanel();
+        // Call GamePanel to set up screen
+        Screen gamePanel = new Screen();
         window.add(gamePanel);
 
         window.pack();

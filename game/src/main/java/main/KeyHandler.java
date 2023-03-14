@@ -11,9 +11,9 @@ public class KeyHandler implements KeyListener {
     public boolean upPressed, downPressed, leftPressed, rightPressed;
     public boolean escPressed, enterPressed;
     
-    private GamePanel gp;
+    private Screen gp;
 
-    public KeyHandler(GamePanel gp){
+    public KeyHandler(Screen gp){
         this.gp = gp;
     }
 

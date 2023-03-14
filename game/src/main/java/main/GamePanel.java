@@ -38,6 +38,8 @@ public class GamePanel extends JPanel implements Runnable{
     public ItemSetter iSetter = new ItemSetter(this);
     // Set collision
     public HitCheck hChecker = new HitCheck(this);
+    
+    public Player player = new Player(this,keyH);
     // Set player
     Player player = new Player(this,keyH);
     public Item items[] = new Item[10];

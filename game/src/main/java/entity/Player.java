@@ -133,6 +133,10 @@ public class Player extends Entity {
 
             int itemIndex = gp.hChecker.checkItem(this,true);
             pickUpItem(itemIndex);
+
+            for (int i = 0; i < gp.enemy.length; i ++){
+                gp.hChecker.checkEnt(this, gp.enemy[i]);
+            }
             
             if (!collisionOn){
                 switch(direction){

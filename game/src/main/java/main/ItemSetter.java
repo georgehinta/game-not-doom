@@ -1,15 +1,21 @@
 package main;
-
+import java.util.Random;
 import item.Key;
 import item.Barrier;
 import item.BonusItem;
 import item.Victory;
 import item.Trap;
 import enemy.Enemy_Spider;
+
 public class ItemSetter {
 
     GamePanel gp;
 
+    // Setup random value for bonus item
+
+    Random r = new Random();
+    int int_random1 = r.nextInt(5)+10;
+    int int_random2 = r.nextInt(5)+10;
     public ItemSetter(GamePanel gp){
         this.gp = gp;
     }
@@ -39,8 +45,10 @@ public class ItemSetter {
 
         // Bonus item
         gp.items[4] = new BonusItem();
-        gp.items[4].x = 13 * gp.tileSize;
-        gp.items[4].y = 15 * gp.tileSize;
+        gp.items[4].x = int_random1 * gp.tileSize;
+        gp.items[4].y = int_random2 * gp.tileSize;
+        System.out.println(int_random1);
+        System.out.println(int_random2);
 
         // Victory
         gp.items[5] = new Victory();

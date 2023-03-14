@@ -12,7 +12,11 @@ import main.GamePanel;
  */
 public class HitCheck {
     GamePanel gp;
-
+    /**
+     * constructor 
+     * hitchecker class 
+     * @param gp is gamepanel 
+     */
     public HitCheck(GamePanel gp){
         this.gp = gp;
     }

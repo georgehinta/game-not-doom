@@ -3,7 +3,9 @@ package item;
 import java.awt.image.BufferedImage;
 import java.awt.*;
 import main.GamePanel;
-
+/**
+ * Item Superclass
+ */
 public class Item{
 
     public BufferedImage image;

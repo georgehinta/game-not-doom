@@ -3,6 +3,9 @@ package item;
 import javax.imageio.ImageIO;
 import java.io.IOException;
 import main.GamePanel;
+/**
+ * Health bar Item, load Healthbar images from resources folder
+ */
 public class Health extends Item {
 
     public Health(GamePanel gp) {

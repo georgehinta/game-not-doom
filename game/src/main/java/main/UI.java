@@ -12,7 +12,10 @@ import java.text.DecimalFormat;
 import java.lang.Boolean;
 import item.Health;
 import item.*;
-
+/**
+ * UI Class, handles all on screen images such as score (keys) and health.
+ * Also handles victory screen and game over screen.
+ * */
 public class UI {
     GamePanel gp;
     Graphics2D g2;

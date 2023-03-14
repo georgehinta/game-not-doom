@@ -2,7 +2,9 @@ package item;
 
 import javax.imageio.ImageIO;
 import java.io.IOException;
-
+/**
+ * Bonus Item, load Bonus item image from resources folder
+ */
 public class BonusItem extends Item {
 
     public BonusItem() {

@@ -5,7 +5,9 @@ import javax.imageio.ImageIO;
 
 import item.Item;
 
-
+/**
+ * Barrier Item, load Barrier image from resources folder
+ */
 public class Barrier extends Item{
     
     public Barrier(){

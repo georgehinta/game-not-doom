@@ -7,7 +7,7 @@ import entity.Entity;
 import main.GamePanel;
 
 /**
- * Collision Detection class - handles player collisions with other objects.
+ * equivalent to video 6 topic
  * due to not using player traking camera and world coordinate, tile counting methods are different
  */
 public class HitCheck {
@@ -16,10 +16,6 @@ public class HitCheck {
     public HitCheck(GamePanel gp){
         this.gp = gp;
     }
-
-    /**
-     * Collision detection method for barriers
-     */
     public void CheckTile(Entity ent){
 
         int entLeftX = ent.x + ent.collisionBox.x;
@@ -70,9 +66,7 @@ public class HitCheck {
         }
         
     }
-    /**
-     * Collision detection method for items (keys, traps, enemies)
-     */
+
     public int checkItem(Entity ent, boolean player){
         int index = 999;
         for (int i = 0; i <gp.items.length; i++){
@@ -157,40 +151,53 @@ public class HitCheck {
                                                       ent2.collisionBox.height);
 
             //System.out.println(ent1.name + ent2.name);
+
+            Boolean entCollision = false;
             
             switch(ent1.direction){
                 case "up":
                     ent_collision.y -= ent1.speed;
                     if (ent_collision.intersects(ent2_collision)){
                         //System.out.println("up collision!");
-                            ent1.collisionOn = true;
+                            entCollision = true;
                         }
                         break;
                     case "down":
                         ent_collision.y += ent1.speed;
                         if (ent_collision.intersects(ent2_collision)){
                             //System.out.println("down collision!");
-                            ent1.collisionOn = true;
+                            entCollision = true;
                         }
                         break;
                     case "left":
                         ent_collision.x -= ent1.speed;
                         if (ent_collision.intersects(ent2_collision)){
                             //System.out.println("left collision!");
-                            ent1.collisionOn = true;
+                            entCollision = true;
                         }
                         break;
                     case "right":
                         ent_collision.x += ent1.speed;
                         if (ent_collision.intersects(ent2_collision)){
-                            ent1.collisionOn = true;
+                            entCollision = true;
                         }
                         break;
 
                 }
 
-            }
-        
+                if (entCollision){
 
+                    ent1.collisionOn = true;
+                    
+                    if (ent1.collisionOn){
+                        if (ent1.name == "player"){
+                            ent1.life = 0;
+                        } 
+                        if (ent2.name == "player"){
+                            ent2.life = 0;
+                        }
+                    } 
+                }
+            }
     }
 }

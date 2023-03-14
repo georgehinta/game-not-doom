@@ -141,9 +141,6 @@ public class Player extends Entity {
             for (int i = 0; i < gp.enemy.length; i ++){
                 gp.hChecker.checkEnt(this, gp.enemy[i]);
             }
-            if (collisionOn && !hitTile){
-                life = 0;
-            }
             
             if (!collisionOn){
                 switch(direction){

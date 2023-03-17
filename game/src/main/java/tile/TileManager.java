@@ -17,6 +17,11 @@ public class TileManager {
     public Tile[] tile;
     public int mapTileNum[][];
 
+    /**
+     * tile manager loads map from resources map, TODO: add more maps
+     * 
+     * @param gp is highest instance of game, holds all 
+     */
     public TileManager(Screen gp) {
 
         this.gp = gp;

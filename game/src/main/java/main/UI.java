@@ -77,7 +77,7 @@ public class UI {
         g2.setFont(papyrus_40);
         g2.setColor(Color.white);
         g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
-        g2.drawString("x " + gp.player.keyCount, 70, 46);
+        g2.drawString("x " + gp.player.keyCount, gp.tileSize*3/2, gp.tileSize);//70,46
         drawPlayerLife();
         /**
          * Conditional statements for in-game, pause screen, victory screen, and game-over screen
@@ -85,11 +85,11 @@ public class UI {
         if (gp.gameState == gp.playState){
 
             g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
-            g2.drawString("x " + gp.player.keyCount, 70, 46);
+            g2.drawString("x " + gp.player.keyCount, gp.tileSize*3/2, gp.tileSize);
             drawPlayerLife();
             // Time
             playTime += (double) 1 / 60;
-            g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, 46);
+            g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, gp.tileSize);
         } 
         if (gp.gameState == gp.pauseState) {
             if(g2.getColor() == Color.white) {
@@ -123,8 +123,8 @@ public class UI {
         int x = alignTextCenter(text);
         int y = gp.screenHeight/2;
         g2.drawString(text,x,y);
-        g2.drawString("Time:" + dFormat.format(playTime), 390, 530);
-        g2.drawString("Score: " + gp.player.Score, 390,580);
+        g2.drawString("Time:" + dFormat.format(playTime), alignTextCenter("Time:" + dFormat.format(playTime)), 11*gp.tileSize);
+        g2.drawString("Score: " + gp.player.Score, alignTextCenter("Score: " + gp.player.Score),12*gp.tileSize);
 
     }
 

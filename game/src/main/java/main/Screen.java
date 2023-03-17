@@ -27,7 +27,18 @@ public class Screen extends JPanel implements Runnable{
      * Therefore overall max width/height is 960x960 pixels
      */
     final int originalTileSize = 16; //16x16 tile
-    final int scale = 3;
+    /**
+     * 
+█▀▀ █░█ ▄▀█ █▄░█ █▀▀ █▀▀   █▀ █▀▀ ▄▀█ █░░ █▀▀   ▀█▀ █▀█   ▀█   █ █▀▀   █▀▀ ▄▀█ █▀▄▀█ █▀▀   █▀▄ █▀█ █▀▀ █▀ █▄░█ ▀ ▀█▀
+█▄▄ █▀█ █▀█ █░▀█ █▄█ ██▄   ▄█ █▄▄ █▀█ █▄▄ ██▄   ░█░ █▄█   █▄   █ █▀░   █▄█ █▀█ █░▀░█ ██▄   █▄▀ █▄█ ██▄ ▄█ █░▀█ ░ ░█░
+
+█▀▀ █ ▀█▀   █▀ █▀▀ █▀█ █▀▀ █▀▀ █▄░█  
+█▀░ █ ░█░   ▄█ █▄▄ █▀▄ ██▄ ██▄ █░▀█ 
+     * 🄲🄷🄰🄽🄶🄴 🅂🄲🄰🄻🄴 🅃🄾 2 🄸🄵 🄶🄰🄼🄴 🄳🄾🄴🅂🄽❜🅃 🄵🄸🅃 🅂🄲🅁🄴🄴🄽
+     * 
+     * ↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+     */
+    final int scale = 3; // <-<-<-<-<- change this
     public final int tileSize = originalTileSize * scale; //48x48 tile
     public final int maxScreenCol = 20;
     public final int maxScreenRow = 20;

@@ -32,6 +32,11 @@ public class Entity {
     public int maxLife;
     public int life;
 
+    /**
+     * finds image corresponding to requested image name and returns the image as bufferedImage
+     * @param imageName is name of seeked image
+     * @returns bufferedImage
+     */
     public BufferedImage setImage(String imageName) {
         int worked = 1;
         BufferedImage image = null;

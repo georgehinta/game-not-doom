@@ -27,6 +27,11 @@ public class Player extends Entity {
 
     int bonusItemCount = 0;
 
+    /**
+     * constructor, given acess to game screen and key handler to read wasd and escape for player inputs
+     * @param gp
+     * @param keyH
+     */
     public Player(Screen gp, KeyHandler keyH) {
 
         this.gp = gp;
@@ -48,6 +53,9 @@ public class Player extends Entity {
         getPlayerImage();
 
     }
+    /**
+     * sets up player attributes, x,y,speed and startind direction and starting life
+     */
     public void setDefaultValues() {
 
         x = 100;
@@ -60,6 +68,9 @@ public class Player extends Entity {
         life = maxLife;
     }
 
+    /**
+     * loads player iamge, note this function came before entity.setimage
+     */
     public void getPlayerImage() {
 
         int worked = 1;
@@ -111,6 +122,10 @@ public class Player extends Entity {
     }
 
 
+    /**
+     * player update function, updates player location if external keypress is read, 
+     * player moves if no collision is detected
+     */
     public void update() {
         if(keyH.upPressed == true || keyH.downPressed == true ||
                 keyH.leftPressed == true || keyH.rightPressed == true) {
@@ -164,6 +179,10 @@ public class Player extends Entity {
         }
     }
 
+    /**
+     * if player collides with item, this function is called and decides the result of the pickup action
+     * @param i is the index of the item picked up
+     */
     public void pickUpItem(int i){
         if (i != 999){
             String itemName = gp.items[i].name;
@@ -204,6 +223,10 @@ public class Player extends Entity {
 
 
 
+    /**
+     * player render function
+     * @param g2 is external render package
+     */
     public void draw(Graphics2D g2) {
 
         //g2.setColor(Color.white);

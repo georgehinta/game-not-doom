@@ -8,12 +8,20 @@ import javax.imageio.ImageIO;
 //import java.util.random.*;
 import java.util.Random;
 
+/**
+ * main enemy type in game
+ * moves and chase players;
+ */
 public class Enemy_Spider extends Entity{
 
     Screen gp;
     private int frameCounter;
     
 
+    /**
+     * constructor, is fed access to main game screen
+     * @param gp
+     */
     public Enemy_Spider(Screen gp){
         this.gp = gp;
 
@@ -30,6 +38,9 @@ public class Enemy_Spider extends Entity{
         getImage();
     }
 
+    /**
+     * loads images which is later drawn
+     */
     public void getImage(){
         up1 = setImage("/enemy/enemyUp1");
         up2 = setImage("/enemy/enemyUp2");
@@ -41,6 +52,10 @@ public class Enemy_Spider extends Entity{
         down2 = setImage("/enemy/enemyDown2");
     }
 
+    /**
+     * draws and swaps sprites to appear moving
+     * @param g2
+     */
     public void draw(Graphics2D g2){
         BufferedImage image = null;
         switch(direction) {
@@ -146,6 +161,9 @@ public class Enemy_Spider extends Entity{
         }
     }
 
+    /**
+     * update spider location, calls pathfinder to decide next move, is able to collide with map entities
+     */
     public void update(){
         try{nextMove();}catch(Exception e){
             System.out.println(e.getMessage());

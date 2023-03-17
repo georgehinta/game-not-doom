@@ -4,7 +4,7 @@ import javax.imageio.ImageIO;
 import java.io.IOException;
 import main.Screen;
 /**
- * Health bar Item, load Healthbar images from resources folder
+ * Health bar Item, load Health-bar images from resources folder
  */
 public class Health extends Item {
 

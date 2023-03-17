@@ -13,15 +13,23 @@ public class KeyHandler implements KeyListener {
     
     private Screen gp;
 
+    /**
+     * keyhandler is provided access to game screen which holds all other game related objects
+     * @param gp
+     */
     public KeyHandler(Screen gp){
         this.gp = gp;
     }
+
 
     @Override
     public void keyTyped(KeyEvent e) {
 
     }
 
+    /**
+     * detects which key is pressed
+     */
     @Override
     public void keyPressed(KeyEvent e) {
 
@@ -52,6 +60,9 @@ public class KeyHandler implements KeyListener {
         }
     }
 
+    /**
+     * detects which key is related
+     */
     @Override
     public void keyReleased(KeyEvent e) {
 

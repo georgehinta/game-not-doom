@@ -6,7 +6,9 @@ import javax.imageio.ImageIO;
 
 import item.Item;
 
-
+/**
+ * victory item, upon pickup, the vicotry screen is shown with time and score
+ */
 public class Victory  extends Item{
     
     public Victory(){

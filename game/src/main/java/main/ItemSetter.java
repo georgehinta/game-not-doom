@@ -25,6 +25,9 @@ public class ItemSetter {
         this.gp = gp;
     }
 
+    /**
+     * initialize enemies and place them on the map
+     */
     public void setEnemies(){
         gp.enemy[0] = new Enemy_Spider(gp);
         gp.enemy[0].x = 16 *gp.tileSize;
@@ -36,6 +39,9 @@ public class ItemSetter {
         
     }
     
+    /**
+     * initialize items and place them on the map 
+     */
     public void setItems(){
 
         // Keys - 3 Key tiles

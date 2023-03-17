@@ -20,6 +20,10 @@ public class HitCheck {
     public HitCheck(Screen gp){
         this.gp = gp;
     }
+    /**
+     * checks if entity is about to move into tile with collision, if so, movement is inhibited
+     * @param ent
+     */
     public void CheckTile(Entity ent){
 
         int entLeftX = ent.x + ent.collisionBox.x;
@@ -74,6 +78,12 @@ public class HitCheck {
         
     }
 
+    /**
+     * checks if player collision box is interesecting any of the item collision boxes, if so, item is picked up
+     * @param ent is the entity, just player atm
+     * @param player is to check entity is player
+     * @returns item index to player,
+     */
     public int checkItem(Entity ent, boolean player){
         int index = 999;
         for (int i = 0; i <gp.items.length; i++){
@@ -144,6 +154,12 @@ public class HitCheck {
 
         return index;
     }
+    /**
+     * checks if two entity's collision boxes are interescting, 
+     * if they are colliding, check if one is player, if one is player, player dies
+     * @param ent1 is entity 1
+     * @param ent2 is entity 2
+     */
     public void checkEnt(Entity ent1, Entity ent2){
         if (ent2 != null){
             // get entity's collision box

@@ -95,7 +95,7 @@ public class Enemy_Spider extends Entity{
          
          //System.out.println("strat says" + gp.pathfind(arr, gp.getPlayerCoord()));
          //System.out.println((10+x)/48 + " " + (20+y)/48);
-        if (frameCounter == 30){
+        if (frameCounter == 10){
             String path =  gp.pathfind(arr, gp.getPlayerCoord());
             //path = path.substring(1);
             String moves[] = path.split("\\s+");
@@ -103,7 +103,7 @@ public class Enemy_Spider extends Entity{
         
 
         //String dir = gp.pathfind(arr, gp.getPlayerCoord());
-            //System.out.println("strat says" + path);
+            System.out.println("strat says" + path);
             //System.out.println("moves[0] is " + moves[1]);
 
             
@@ -122,7 +122,11 @@ public class Enemy_Spider extends Entity{
                 } 
                 */
 
-            direction = moves[1];
+            int d = gp.tileSize;
+            if ((x % d < 10 || x % d > 38 ) && (y%d<10 || y%d >38)){
+                direction = moves[1];
+
+            }
             /*
              * 
              Random random = new Random();

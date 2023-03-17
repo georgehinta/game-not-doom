@@ -59,8 +59,8 @@ public class ItemSetter {
         gp.items[4] = new BonusItem();
         gp.items[4].x = int_random1 * gp.tileSize;
         gp.items[4].y = int_random2 * gp.tileSize;
-        System.out.println(int_random1);
-        System.out.println(int_random2);
+      //  System.out.println(int_random1);
+       // System.out.println(int_random2);
 
         // Victory - 1 Victory tile
         gp.items[5] = new Victory();

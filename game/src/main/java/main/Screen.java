@@ -13,25 +13,32 @@ import java.util.*;
 import java.util.function.Supplier;
 
 /**
- * GamePanel class - subclass of JPanel and works as the games 'screen'
+ * Screen class - subclass of JPanel and works as the games 'screen'
  * Instantiates classes which include item setting, collision detection, UI,
  * and user input.
  */
 public class Screen extends JPanel implements Runnable{
-    //Screen settings
-    final int originalTileSize = 16; //16x16 tile
-    final int scale = 3; // should be 3;
 
+    /**
+     * Set up screen, each tile is 16x16 (pixels), scaled to 48x48
+     * Overall map is 20x20 (tiles)
+     * Screen width and height is determined by Tile Size (16x16) multiplied
+     * by the max length/width of the screen, which is 20x20.
+     * Therefore overall max width/height is 960x960 pixels
+     */
+    final int originalTileSize = 16; //16x16 tile
+    final int scale = 3;
     public final int tileSize = originalTileSize * scale; //48x48 tile
     public final int maxScreenCol = 20;
     public final int maxScreenRow = 20;
-    public final int screenWidth = tileSize * maxScreenCol; //768 pixels
-    public final int screenHeight = tileSize * maxScreenRow; //576 pixels
+    public final int screenWidth = tileSize * maxScreenCol; //960 pixels
+    public final int screenHeight = tileSize * maxScreenRow; //960 pixels
 
-    //FPS - frames per second
 
     int FPS = 60;
-    // Instantiate all classes
+    /**
+     * Instantiating all classes such as itemsetter, hitcheck (collision), user input, UI, and enemy.
+     */
     public TileManager tileM = new TileManager(this);
     // User Input
     KeyHandler keyH = new KeyHandler(this);
@@ -46,6 +53,9 @@ public class Screen extends JPanel implements Runnable{
     public Item items[] = new Item[10];
     // Set enemy
     public Enemy_Spider enemy[] = new Enemy_Spider[5];
+    /**
+     * Set up game states such as play, pause, victory, etc. for pause screens, game-over/victory screens.
+     */
 
     public int gameState;
     public final int playState = 1;
@@ -56,7 +66,9 @@ public class Screen extends JPanel implements Runnable{
     // Set UI
     public UI ui = new UI(this);
 
-
+    /**
+     * Screen method
+     */
     public Screen(){
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -66,6 +78,9 @@ public class Screen extends JPanel implements Runnable{
         this.setFocusable(true);
 
     }
+    /**
+     * Methods for setting items/enemies
+     */
     public void setUpGame(){
 
         iSetter.setItems();
@@ -76,40 +91,11 @@ public class Screen extends JPanel implements Runnable{
         gameThread = new Thread(this);
         gameThread.start();
     }
-    /*
-    //SLEEP METHOD GAME LOOP
-    @Override
-    public void run(){
 
-        double drawInterval = 1000000000/FPS; //draw screen every 0.01666 seconds
-        double nextDrawTime = System.nanoTime() + drawInterval;
-
-        while(gameThread != null) {
-
-            //1. Update: update info such as char position
-            update();
-            //2. Draw: draw the screen with the updated info
-            repaint();
-
-            try {
-                double remainingTime = nextDrawTime - System.nanoTime();
-                remainingTime = remainingTime/1000000;
-
-                if(remainingTime < 0) {
-                    remainingTime = 0;
-                }
-
-                Thread.sleep((long) remainingTime);
-
-                nextDrawTime += drawInterval;
-
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-*/
-        //Delta game loop method
+    /**
+     * 'Tick' Method for measuring in-game time
+     *
+     */
         public void run() {
             double drawInterval = 1000000000/FPS;
             double delta = 0;
@@ -130,13 +116,16 @@ public class Screen extends JPanel implements Runnable{
                     drawCount++;
                 }
                 if(timer >= 1000000000) {
-                    System.out.println("FPS: " + drawCount);
+                    // System.out.println("FPS: " + drawCount);
                     drawCount = 0;
                     timer = 0;
 
                 }
             }
         }
+    /**
+     * Change game state based on player life
+     */
         public void update() {
             // game over if health == 0
             if (player.life == 0) {
@@ -153,17 +142,19 @@ public class Screen extends JPanel implements Runnable{
                 }
             } 
             if (gameState == pauseState) {
-                // do nothing for now
+                // do nothing for now - all in UI
             }
             if (gameState == victoryState) {
-                // do nothing for now
+                // do nothing for now - all in UI
             }
             if (gameState == gameOverState) {
-                // do nothing for now
+                // do nothing for now - all in UI
             }
 
         }
-
+    /**
+     * Draws out all tiles, items, UI and enemy
+     */
         public void paintComponent(Graphics g) {
             super.paintComponent(g);
             Graphics2D g2 = (Graphics2D)g;
@@ -188,14 +179,20 @@ public class Screen extends JPanel implements Runnable{
 
 
         }
-
+    /**
+     * Getter method for player coordinate
+     * Passes x,y values to player
+     */
         public int[] getPlayerCoord(){
             int arr[] = new int[2];
             arr[0] = player.x;
             arr[1] = player.y;
             return arr;
         }
-
+    /**
+     * Pathfinder getter method
+     * Passes from,to values to tile
+     */
         public String pathfind(int[] from, int[] to){
 
             return tileM.pathfind(from,to);

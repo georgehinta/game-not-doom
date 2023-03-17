@@ -29,6 +29,11 @@ public class ItemSetter {
         gp.enemy[0] = new Enemy_Spider(gp);
         gp.enemy[0].x = 16 *gp.tileSize;
         gp.enemy[0].y = 4 *gp.tileSize;
+
+        gp.enemy[1] = new Enemy_Spider(gp);
+        gp.enemy[1].x = 16 *gp.tileSize;
+        gp.enemy[1].y = 17 *gp.tileSize;
+        
     }
     
     public void setItems(){

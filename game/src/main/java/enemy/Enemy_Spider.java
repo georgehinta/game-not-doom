@@ -103,7 +103,7 @@ public class Enemy_Spider extends Entity{
         
 
         //String dir = gp.pathfind(arr, gp.getPlayerCoord());
-            System.out.println("strat says" + path);
+            //System.out.println("strat says" + path);
             //System.out.println("moves[0] is " + moves[1]);
 
             

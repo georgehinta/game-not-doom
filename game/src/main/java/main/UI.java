@@ -19,15 +19,27 @@ import item.*;
 public class UI {
     Screen gp;
     Graphics2D g2;
+    /**
+     * Setting up font
+     * */
     Font papyrus_40;
+    /**
+     * Using BufferedImage for keys, health-bar
+     * */
     BufferedImage keyImage;
     BufferedImage health_full, health_empty, health_half;
+    /**
+     * Measure playtime for on-screen timer
+     * */
     double playTime;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
     public UI(Screen gp) {
         this.gp = gp;
         papyrus_40 = new Font("Papyrus", Font.PLAIN, 40);
-        // To display key image
+        /**
+         * Set up keyImage by loading in .png from resources folder
+         * Provides a backup method for loading (David's computer can't use the first method...)
+         * */
         Boolean david_import_failed = false;
          
         try {
@@ -42,33 +54,40 @@ public class UI {
             try{
                 keyImage = ImageIO.read(getClass().getResourceAsStream("/objects/key.png"));
             } catch (IOException e){
-                System.out.println("problem loading key image");
+                System.out.println("problem loading key image, switching to david's implementation");
                 e.printStackTrace();
             }
         }
 
-        // Set up health UI
+        /**
+         * Set-up health-bar UI images
+         * */
         Item health = new Health(gp);
         health_full = health.image;
         health_empty = health.image2;
         health_half = health.image3;
 
     }
-
+    /**
+     * Draw function for UI
+     * */
     public void draw(Graphics2D g2) {
-        // TO ADD ONCE WE HAVE IMPLEMENTED OBJECTS/KEYS/HEALTH
+
         this.g2=g2;
         g2.setFont(papyrus_40);
         g2.setColor(Color.white);
         g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
         g2.drawString("x " + gp.player.keyCount, 70, 46);
         drawPlayerLife();
+        /**
+         * Conditional statements for in-game, pause screen, victory screen, and game-over screen
+         * */
         if (gp.gameState == gp.playState){
 
             g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
             g2.drawString("x " + gp.player.keyCount, 70, 46);
             drawPlayerLife();
-            // time
+            // Time
             playTime += (double) 1 / 60;
             g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, 46);
         } 
@@ -88,7 +107,9 @@ public class UI {
             gameOverScreen();
         }
     }
-
+    /**
+     * Pause screen, victory screen, game-over screen methods
+     * */
     public void pauseScreen(){
         String text = "PAUSED";
         int x = alignTextCenter(text);
@@ -116,9 +137,7 @@ public class UI {
     }
 
     /**
-     * equivalent function to video's getXforCenteredText
-     * @param text
-     * @return
+     * Align text for pause/victory/game-over screens
      */
     public int alignTextCenter(String text){
         
@@ -126,7 +145,14 @@ public class UI {
         return gp.screenWidth/2 - length/2;
     }
 
-    // ADD THIS INSIDE 'GAMESTATE == PLAYSTATE ONCE IMPLEMENETED
+    /**
+     * Drawing health-bar method
+     * Starts by drawing the empty health bar, and then draws over
+     * it with a filled health bar.
+     * This depends on the value of i, which is always less than
+     * the overall player life. E.g, if i < 3, at most 2 of the health-bar
+     * can be filled.
+     * */
      public void drawPlayerLife() {
 
             int x = gp.tileSize*3;

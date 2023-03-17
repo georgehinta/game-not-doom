@@ -32,6 +32,8 @@ public class HitCheck {
         int entTopRow = entTopY/gp.tileSize;
         int entBotRow = entBottomY/gp.tileSize;
 
+        //System.out.println(ent.y + " " + entTopY + " " + entTopRow + " " + entLeftCol);
+
         int tile1, tile2;
 
         switch(ent.direction){
@@ -42,6 +44,7 @@ public class HitCheck {
                 if (gp.tileM.tile[tile1].collision == true || gp.tileM.tile[tile2].collision == true){
                     ent.collisionOn = true;
                 }
+                //System.out.println(ent.y + " " + entTopY + " " + entTopRow + " " + entLeftCol);
                 break;
             case "down":
                 entBotRow = (entBottomY + ent.speed)/gp.tileSize;

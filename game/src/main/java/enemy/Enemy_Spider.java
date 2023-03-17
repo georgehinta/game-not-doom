@@ -24,7 +24,8 @@ public class Enemy_Spider extends Entity{
 
         direction = "up";
 
-        collisionBox = new Rectangle(gp.tileSize/6,gp.tileSize/3, gp.tileSize*2/3, gp.tileSize*2/3);
+        //collisionBox = new Rectangle(gp.tileSize/6,gp.tileSize/3, gp.tileSize*2/3, gp.tileSize*2/3);// modified height and width to 1/3
+        collisionBox = new Rectangle(gp.tileSize/3,gp.tileSize/3, gp.tileSize/3, gp.tileSize/3);
 
         getImage();
     }
@@ -84,21 +85,44 @@ public class Enemy_Spider extends Entity{
      */
     public void nextMove(){
 
-        frameCounter ++;
+        
+         frameCounter ++;
+         int arr[] = new int[2]; // can i [x,y]?
+         arr[0] = x;
+         arr[1] = y;
+         
+         //int arr2[] = new int[] {3*48, 6*48};
+         
+         //System.out.println("strat says" + gp.pathfind(arr, gp.getPlayerCoord()));
+         //System.out.println((10+x)/48 + " " + (20+y)/48);
+        if (frameCounter == 30){
+            String path =  gp.pathfind(arr, gp.getPlayerCoord());
+            //path = path.substring(1);
+            String moves[] = path.split("\\s+");
 
-        if (frameCounter == 3){
+        
+
+        //String dir = gp.pathfind(arr, gp.getPlayerCoord());
+            //System.out.println("strat says" + path);
+            //System.out.println("moves[0] is " + moves[1]);
+
             
-            int[] playerCoord = gp.getPlayerCoord();
-            if (playerCoord[0] - x > gp.tileSize/2){
-                direction = "right";
-            } 
-            if (x - playerCoord[0] > gp.tileSize/2){
-                direction = "left";
-            }if (playerCoord[1] - y > gp.tileSize/2){
-                direction = "down";
-            } if (y - playerCoord[1] > gp.tileSize/2){
-                direction = "up";
-            } 
+            /*
+             * 
+             int[] playerCoord = gp.getPlayerCoord();
+             if (playerCoord[0] - x > gp.tileSize/2){
+                 direction = "right";
+                } 
+                if (x - playerCoord[0] > gp.tileSize/2){
+                    direction = "left";
+                }if (playerCoord[1] - y > gp.tileSize/2){
+                    direction = "down";
+                } if (y - playerCoord[1] > gp.tileSize/2){
+                    direction = "up";
+                } 
+                */
+
+            direction = moves[1];
             /*
              * 
              Random random = new Random();
@@ -119,7 +143,10 @@ public class Enemy_Spider extends Entity{
     }
 
     public void update(){
-        nextMove();
+        try{nextMove();}catch(Exception e){
+            System.out.println(e.getMessage());
+        }
+        
         collisionOn = false;
         gp.hChecker.CheckTile(this);
         gp.hChecker.checkEnt(this, gp.player);

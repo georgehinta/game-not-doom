@@ -195,6 +195,12 @@ public class Screen extends JPanel implements Runnable{
             arr[1] = player.y;
             return arr;
         }
+
+        public String pathfind(int[] from, int[] to){
+
+            return tileM.pathfind(from,to);
+
+        }
     }
 
 

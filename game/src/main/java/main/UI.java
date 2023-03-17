@@ -19,14 +19,14 @@ import item.*;
 public class UI {
     Screen gp;
     Graphics2D g2;
-    Font arial_40;
+    Font papyrus_40;
     BufferedImage keyImage;
     BufferedImage health_full, health_empty, health_half;
     double playTime;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
     public UI(Screen gp) {
         this.gp = gp;
-        arial_40 = new Font("Arial", Font.PLAIN, 40);
+        papyrus_40 = new Font("Papyrus", Font.PLAIN, 40);
         // To display key image
         Boolean david_import_failed = false;
          
@@ -58,7 +58,7 @@ public class UI {
     public void draw(Graphics2D g2) {
         // TO ADD ONCE WE HAVE IMPLEMENTED OBJECTS/KEYS/HEALTH
         this.g2=g2;
-        g2.setFont(arial_40);
+        g2.setFont(papyrus_40);
         g2.setColor(Color.white);
         g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
         g2.drawString("x " + gp.player.keyCount, 70, 46);

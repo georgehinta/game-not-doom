@@ -4,7 +4,11 @@ import java.awt.image.BufferedImage;
 import java.awt.*;
 import main.Screen;
 /**
- * Item Superclass
+ * Item Superclass, all other items are extended from this class
+ * Provides 3 BufferedImage's for other items to use
+ * Provides x,y coordinates
+ * Sets collision to false by default, can be changed for
+ * items which require collision.
  */
 public class Item{
 

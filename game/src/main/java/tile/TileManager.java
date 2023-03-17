@@ -32,6 +32,10 @@ public class TileManager {
         loadMap();
 
     }
+
+    /**
+     * loads bufferedimages of Tile into Tile[] tile
+     */
     public void getTileImage() {
 
         try{
@@ -51,7 +55,9 @@ public class TileManager {
             System.out.println("error opening tile file: " + exc.getMessage());
         }
     }
-//igt coimmit push text
+    /**
+     * loads map data from resoucres/map to mapTileNum[][]
+     */
     public void loadMap() {
         try {
             InputStream is = getClass().getResourceAsStream("/maps/map1.txt");
@@ -86,6 +92,10 @@ public class TileManager {
 
         }
     }
+    /**
+     * draws tiles using graphics2d package
+     * @param g2
+     */
     public void draw(Graphics2D g2) {
 
         int col = 0;

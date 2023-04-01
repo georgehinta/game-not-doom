@@ -7,10 +7,7 @@ import tile.TileManager;
 
 import javax.swing.JPanel;
 import java.awt.*;
-import entity.Entity;
 import enemy.Enemy_Spider;
-import java.util.*;
-import java.util.function.Supplier;
 
 /**
  * Screen class - subclass of JPanel and works as the games 'screen'

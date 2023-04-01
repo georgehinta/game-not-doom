@@ -4,8 +4,6 @@ import main.Screen;
 import main.KeyHandler;
 import javax.imageio.ImageIO;
 
-import item.Health;
-
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;

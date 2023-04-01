@@ -40,7 +40,7 @@ public class Screen extends JPanel implements Runnable{
      */
     final int scale = 3; // <-<-<-<-<- change this
     public final int tileSize = originalTileSize * scale; //48x48 tile
-    public final int maxScreenCol = 20;
+    public final int maxScreenCol = 20; // number of tiles on the screen
     public final int maxScreenRow = 20;
     public final int screenWidth = tileSize * maxScreenCol; //960 pixels
     public final int screenHeight = tileSize * maxScreenRow; //960 pixels
@@ -81,7 +81,7 @@ public class Screen extends JPanel implements Runnable{
      * Screen method
      */
     public Screen(){
-
+        // set preferred screen size, background colour
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(Color.black);
         this.setDoubleBuffered(true);
@@ -169,22 +169,23 @@ public class Screen extends JPanel implements Runnable{
         public void paintComponent(Graphics g) {
             super.paintComponent(g);
             Graphics2D g2 = (Graphics2D)g;
+            // draw tiles
             tileM.draw(g2);
-            /* if (items[0] != null){
-                items[0].draw(g2, this);
-            } */
+            // draw items
             for (int i = 0; i <items.length;i++){
                 if (items[i] != null){
                     items[i].draw(g2, this);
                 }
             }
+            // draw enemy
             for (int i = 0; i < enemy.length; i++){
                 if (enemy[i] != null){
                     enemy[i].draw(g2);
                 }
             }
+            // draw player
             player.draw(g2);
-            // UI
+            // draw UI - hearts, keys, time, score
             ui.draw(g2);
             g2.dispose();
 

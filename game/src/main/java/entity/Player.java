@@ -22,9 +22,9 @@ public class Player extends Entity {
 
     Screen gp;
     KeyHandler keyH;
+    // initialize counts of items/score
     public int keyCount = 0;
     public int Score = 0;
-
     int bonusItemCount = 0;
 
     /**
@@ -74,9 +74,9 @@ public class Player extends Entity {
     public void getPlayerImage() {
 
         int worked = 1;
-
+        // load player images, set to different walking directions/animations
         try {
-            up1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerUp1.png").getFile()));
+             up1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerUp1.png").getFile()));
              up2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerUp2.png").getFile()));
              down1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerDown1.png").getFile()));
              down2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/playerDown2.png").getFile()));
@@ -91,18 +91,7 @@ public class Player extends Entity {
             // Fix so this works on David's computer
         } if (worked == 0){
             try {
-                /*
-                 * 
-                 up1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_up_1.png").getFile()));
-                 up2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_up_2.png").getFile()));
-                 down1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_down_1.png").getFile()));
-                 down2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_down_2.png").getFile()));
-                 right1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_right_1.png").getFile()));
-                 right2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_right_2.png").getFile()));
-                 left1 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_1.png").getFile()));
-                 left2 = ImageIO.read(new File(getClass().getClassLoader().getResource("player/boy_left_2.png").getFile()));
-                 */
-                up1 = ImageIO.read(new File("game/src/main/resources/player/playerUp1.png"));
+                 up1 = ImageIO.read(new File("game/src/main/resources/player/playerUp1.png"));
                  up2 =ImageIO.read(new File("game/src/main/resources/player/playerUp2.png"));
                  down1 = ImageIO.read(new File("game/src/main/resources/player/playerDown1.png"));
                  down2 = ImageIO.read(new File("game/src/main/resources/player/playerDown2.png"));
@@ -156,7 +145,7 @@ public class Player extends Entity {
                 gp.hChecker.checkEnt(this, gp.enemy[i]);
             }
             
-            
+            // if no collision, move player depending on direction
             if (!collisionOn){
                 switch(direction){
                     case "up": y -= speed; break;
@@ -168,6 +157,7 @@ public class Player extends Entity {
 
             spriteCounter++;
             if(spriteCounter > 12) {
+                // alternate between walking sprites
                 if(spriteNum == 1) {
                     spriteNum = 2;
                 }
@@ -190,29 +180,38 @@ public class Player extends Entity {
             switch(itemName) {
             case "key":
                 keyCount++;
+                // increase score by 50
                 Score += 50;
-                gp.items[i] = null; // get rid of key
+                // remove key from map
+                gp.items[i] = null;
                 break;
 
             case "barrier":
                 if(keyCount >= 3) {
-                gp.items[i] = null; // get rid of door only if all 3 keys collected
-                keyCount = keyCount-3;
+                    // remove barrier from map only if keys >= 3
+                    gp.items[i] = null;
+                    // remove used keys
+                    keyCount = keyCount-3;
                 }
                 break;
 
             case "victory":
+                // trigger victory screen
                 gp.gameState = gp.victoryState;
                 break;
 
             case "trap":
+                // decrease health
                 this.life -=  2;
+                // remove trap from map
                 gp.items[i] = null;
                 break;
 
             case "BonusItem":
+                // bonus item counts as 3 keys and adds 100 points to score
                 keyCount += 3;
                 Score += 100;
+                // remove bonus item from map
                 gp.items[i] = null;
                 break;
 
@@ -229,12 +228,11 @@ public class Player extends Entity {
      */
     public void draw(Graphics2D g2) {
 
-        //g2.setColor(Color.white);
-        //g2.fillRect(x, y, gp.tileSize, gp.tileSize);
-
+        // initialize player sprite
         BufferedImage image = null;
 
         switch(direction) {
+            // change sprites depending on walk cycle and direction
             case "up":
                 if(spriteNum == 1) {
                     image = up1;
@@ -268,6 +266,7 @@ public class Player extends Entity {
                 }
                 break;
         }
+        // draw player at correct coordinates
         g2.drawImage(image, x, y, gp.tileSize, gp.tileSize, null);
 
     }

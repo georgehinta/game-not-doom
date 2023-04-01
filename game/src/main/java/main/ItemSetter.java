@@ -43,47 +43,38 @@ public class ItemSetter {
      * initialize items and place them on the map 
      */
     public void setItems(){
+        
+        // create arrays for item coordinates
+        int[] xCoords = new int[]{9, 16, 2, 18, 18, 11, 12, 10};
+        int[] yCoords = new int[]{14, 9, 11, 17, 18, 4, 4, 17}; 
 
         // Keys - 3 Key tiles
-        gp.items[0] = new Key();
-        gp.items[0].x = 9 * gp.tileSize;
-        gp.items[0].y = 14 * gp.tileSize;
+        for(int i = 0; i < 3; i++) {
+            gp.items[i] = new Key();
+            gp.items[i].x = xCoords[i] * gp.tileSize;
+            gp.items[i].y = yCoords[i] * gp.tileSize;
+        }
 
-        gp.items[1] = new Key();
-        gp.items[1].x = 16 * gp.tileSize;
-        gp.items[1].y = 9 * gp.tileSize;
-
-        gp.items[2] = new Key();
-        gp.items[2].x = 2 * gp.tileSize;
-        gp.items[2].y = 11 * gp.tileSize;
-
+        // Barrier - 1 barrier tile
         gp.items[3] = new Barrier();
         gp.items[3].x = 18 * gp.tileSize;
         gp.items[3].y = 17 * gp.tileSize;
 
-        // Bonus item - 1 Bonus item tile
-        gp.items[4] = new BonusItem();
-        gp.items[4].x = int_random1 * gp.tileSize;
-        gp.items[4].y = int_random2 * gp.tileSize;
-      //  System.out.println(int_random1);
-       // System.out.println(int_random2);
-
         // Victory - 1 Victory tile
-        gp.items[5] = new Victory();
-        gp.items[5].x = 18 * gp.tileSize;
-        gp.items[5].y = 18 * gp.tileSize;
+        gp.items[4] = new Victory();
+        gp.items[4].x = 18 * gp.tileSize;
+        gp.items[4].y = 18 * gp.tileSize;
 
         // Trap - 3 Trap tiles
-        gp.items[6] = new Trap();
-        gp.items[6].x = 11 * gp.tileSize;
-        gp.items[6].y = 4 * gp.tileSize;
+        for(int i = 5; i < 8; i++) {
+            gp.items[i] = new Trap();
+            gp.items[i].x = xCoords[i] * gp.tileSize;
+            gp.items[i].y = yCoords[i] * gp.tileSize;
+        }
 
-        gp.items[7] = new Trap();
-        gp.items[7].x = 12 * gp.tileSize;
-        gp.items[7].y = 4 * gp.tileSize;
-
-        gp.items[8] = new Trap();
-        gp.items[8].x = 10 * gp.tileSize;
-        gp.items[8].y = 17 * gp.tileSize;
+        // Bonus item - 1 Bonus item tile
+        gp.items[8] = new BonusItem();
+        gp.items[8].x = int_random1 * gp.tileSize;
+        gp.items[8].y = int_random2 * gp.tileSize;
     }
 }

@@ -21,20 +21,14 @@ public class KeyHandler implements KeyListener {
         this.gp = gp;
     }
 
-
-    @Override
-    public void keyTyped(KeyEvent e) {
-
-    }
-
     /**
      * detects which key is pressed
      */
     @Override
-    public void keyPressed(KeyEvent e) {
+    public void keyPressed(KeyEvent input) {
 
-        int code = e.getKeyCode();
-
+        int code = input.getKeyCode();
+        // record pressed key (W, S, A, D, ENTER, or ESCAPE are valid)
         if (code == KeyEvent.VK_W) {
             upPressed = true;
         }
@@ -64,10 +58,10 @@ public class KeyHandler implements KeyListener {
      * detects which key is related
      */
     @Override
-    public void keyReleased(KeyEvent e) {
+    public void keyReleased(KeyEvent input) {
 
-        int code = e.getKeyCode();
-
+        int code = input.getKeyCode();
+        // record released key (W, S, A, D, ENTER, or ESCAPE are valid)
         if (code == KeyEvent.VK_W) {
             upPressed = false;
         }

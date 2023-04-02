@@ -78,6 +78,7 @@ public class UI {
         g2.setColor(Color.white);
         g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
         g2.drawString("x " + gp.player.keyCount, gp.tileSize*3/2, gp.tileSize);//70,46
+        //TODO: change above line gp.player.keyCount to a getter method with private field keyCount
         drawPlayerLife();
         /**
          * Conditional statements for in-game, pause screen, victory screen, and game-over screen
@@ -86,7 +87,7 @@ public class UI {
 
             g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
             g2.drawString("x " + gp.player.keyCount, gp.tileSize*3/2, gp.tileSize);
-            //TODO: change above line gp.player.keyCount 
+            //TODO: change above line gp.player.keyCount to a getter method with private field keyCount
             drawPlayerLife();
             // Time
             playTime += (double) 1 / 60;
@@ -126,6 +127,7 @@ public class UI {
         g2.drawString(text,x,y);
         g2.drawString("Time:" + dFormat.format(playTime), alignTextCenter("Time:" + dFormat.format(playTime)), 11*gp.tileSize);
         g2.drawString("Score: " + gp.player.Score, alignTextCenter("Score: " + gp.player.Score),12*gp.tileSize);
+        //TODO: change above line gp.player.Score to a getter method with private field score
 
     }
 
@@ -172,9 +174,10 @@ public class UI {
             i = 0;
             // Display current Life - draw over empty life icons
             while (i < gp.player.life) {
+                //TODO: change above line gp.player.life to a getter method with private field life
                 g2.drawImage(health_half, x,y, gp.tileSize, gp.tileSize,null);
                 i++;
-                if (i < gp.player.life) {
+                if (i < gp.player.life) {// TODO: life here needs change too
                     g2.drawImage(health_full, x,y, gp.tileSize, gp.tileSize, null);
                 }
                 i++;

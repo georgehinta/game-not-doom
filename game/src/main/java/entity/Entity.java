@@ -12,6 +12,7 @@ import java.io.File;
  * Also loads each sprite individually from Player.java and displays it on screen
  */
 public class Entity {
+    // TODO: 2023-04-01 Variables x,y, and speed should all be private. Direction (line 24) should also be private.
 
     public int x,y;
     public int speed;
@@ -29,6 +30,7 @@ public class Entity {
     public boolean collisionOn = false;
 
     // Character Status
+    // TODO: 2023-04-01 Life/Maxlife should both be private
     public int maxLife;
     public int life;
 

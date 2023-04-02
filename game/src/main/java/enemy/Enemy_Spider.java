@@ -1,5 +1,5 @@
 package enemy;
-
+// TODO: 2023-04-01  Remove unused imports
 import entity.Entity;
 import main.Screen;
 import java.awt.*;
@@ -105,7 +105,7 @@ public class Enemy_Spider extends Entity{
          int arr[] = new int[2]; // can i [x,y]?
          arr[0] = x;
          arr[1] = y;
-         
+         // TODO: 2023-04-01 Remove commented out code
          //int arr2[] = new int[] {3*48, 6*48};
          
          //System.out.println("strat says" + gp.pathfind(arr, gp.getPlayerCoord()));

@@ -166,7 +166,7 @@ public class HitCheck {
      * @param ent2 is entity 2
      */
     // TODO: 2023-04-01 Apply single dot rule, lines 172 - 180
-    
+
     public void checkEnt(Entity ent1, Entity ent2){
         if (ent2 != null){
             // get entity's collision box

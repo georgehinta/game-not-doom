@@ -152,20 +152,20 @@ public class HitCheck {
      * @param ent1 is entity 1
      * @param ent2 is entity 2
      */
-    // TODO: 2023-04-01 Apply single dot rule, lines 172 - 180
+    // TO-done-DO: 2023-04-01 Apply single dot rule, lines 172 - 180
 
     public void checkEnt(Entity ent1, Entity ent2){
         if (ent2 != null){
             // get entity's collision box
-            Rectangle ent_collision = new Rectangle(ent1.collisionBox.x + ent1.x,
-                                                    ent1.collisionBox.y + ent1.y,
-                                                    ent1.collisionBox.width,
-                                                    ent1.collisionBox.height);
+            Rectangle ent_collision = new Rectangle(ent1.getCollisionX() + ent1.x,
+                                                    ent1.getCollisionY() + ent1.y,
+                                                    ent1.getCollisionWidth(),
+                                                    ent1.getCollisionHeight());
              // get item's collision box
-             Rectangle ent2_collision = new Rectangle(ent2.collisionBox.x + ent2.x,
-                                                      ent2.collisionBox.y + ent2.y,
-                                                      ent2.collisionBox.width,
-                                                      ent2.collisionBox.height);
+             Rectangle ent2_collision = new Rectangle(ent2.getCollisionX() + ent2.x,
+                                                      ent2.getCollisionY() + ent2.y,
+                                                      ent2.getCollisionWidth(),
+                                                      ent2.getCollisionX());
 
             //System.out.println(ent1.name + ent2.name);
 
@@ -174,33 +174,27 @@ public class HitCheck {
             switch(ent1.direction){
                 case "up":
                     ent_collision.y -= ent1.speed;
-                    if (ent_collision.intersects(ent2_collision)){
-                        //System.out.println("up collision!");
-                            entCollision = true;
-                        }
+                    
                         break;
                     case "down":
                         ent_collision.y += ent1.speed;
-                        if (ent_collision.intersects(ent2_collision)){
-                            //System.out.println("down collision!");
-                            entCollision = true;
-                        }
+                        
                         break;
                     case "left":
                         ent_collision.x -= ent1.speed;
-                        if (ent_collision.intersects(ent2_collision)){
-                            //System.out.println("left collision!");
-                            entCollision = true;
-                        }
+                        
                         break;
                     case "right":
                         ent_collision.x += ent1.speed;
-                        if (ent_collision.intersects(ent2_collision)){
-                            entCollision = true;
-                        }
+                        
                         break;
 
                 }
+
+                if (ent_collision.intersects(ent2_collision)){
+                    //System.out.println("up collision!");
+                        entCollision = true;
+                    }
 
                 if (entCollision){
 

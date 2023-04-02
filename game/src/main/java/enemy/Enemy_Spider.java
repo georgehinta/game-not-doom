@@ -105,15 +105,12 @@ public class Enemy_Spider extends Entity{
          int arr[] = new int[2]; // can i [x,y]?
          arr[0] = x;
          arr[1] = y;
-         // TODO: 2023-04-01 Remove commented out code
          //int arr2[] = new int[] {3*48, 6*48};
          
          //System.out.println("strat says" + gp.pathfind(arr, gp.getPlayerCoord()));
          //System.out.println((10+x)/48 + " " + (20+y)/48);
         if (frameCounter == 10){
-            String path =  gp.pathfind(arr, gp.getPlayerCoord());
-            //path = path.substring(1);
-            String moves[] = path.split("\\s+");
+            
 
         
 
@@ -122,41 +119,14 @@ public class Enemy_Spider extends Entity{
             //System.out.println("moves[0] is " + moves[1]);
 
             
-            /*
-             * 
-             int[] playerCoord = gp.getPlayerCoord();
-             if (playerCoord[0] - x > gp.tileSize/2){
-                 direction = "right";
-                } 
-                if (x - playerCoord[0] > gp.tileSize/2){
-                    direction = "left";
-                }if (playerCoord[1] - y > gp.tileSize/2){
-                    direction = "down";
-                } if (y - playerCoord[1] > gp.tileSize/2){
-                    direction = "up";
-                } 
-                */
-
+        
             int d = gp.tileSize;
             if ((x % d < 10 || x % d > 38 ) && (y%d<10 || y%d >38)){
+                String path =  gp.pathfind(arr, gp.getPlayerCoord());
+                String moves[] = path.split("\\s+");
                 direction = moves[1];
 
             }
-            /*
-             * 
-             Random random = new Random();
-             int i = random.nextInt(100)+1;
-             
-             if (i <=25 ){
-                 direction = "up";
-                } if ( i > 25 && i <= 50){
-                    direction = "left";
-                } if (i > 50 && i <= 75){
-                    direction = "right";
-                } if (i > 75 && i <= 100){
-                    direction = "down";
-                } 
-                */
             frameCounter = 0;
         }
     }

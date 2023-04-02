@@ -1,4 +1,7 @@
 package tile;
+
+// REMOVE UNNECESSARY IMPORTS HERE
+
 import main.Screen;
 
 import javax.imageio.ImageIO;
@@ -128,6 +131,8 @@ public class TileManager {
      * @return one of "up", "down", "left", "right"
      */
     public String pathfind(int[] from, int[] to){
+
+        // Remove necessary print statements
 
         //System.out.println("from is " + from[0] + from[1]);
         //System.out.println("to is" + to[0] + to[1]);

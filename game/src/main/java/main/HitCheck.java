@@ -38,11 +38,11 @@ public class HitCheck {
         int entRightCol = entRightX/gp.tileSize;
         int entTopRow = entTopY/gp.tileSize;
         int entBotRow = entBottomY/gp.tileSize;
-        // Unnecessary print statement
+        // TODO: 2023-04-01  // Unnecessary print statement
         //System.out.println(ent.y + " " + entTopY + " " + entTopRow + " " + entLeftCol);
 
         int tile1, tile2;
-        // Single dot rule broken again lines 47-49
+        // TODO: 2023-04-01  // Single dot rule broken again lines 47-49
         switch(ent.direction){
             case "up":
                 entTopRow = (entTopY - ent.speed)/gp.tileSize;
@@ -51,7 +51,7 @@ public class HitCheck {
                 if (gp.tileM.tile[tile1].collision == true || gp.tileM.tile[tile2].collision == true){
                     ent.collisionOn = true;
                 }
-                // Remove unecessary print statement
+                // TODO: 2023-04-01  // Remove unecessary print statement
                 //System.out.println(ent.y + " " + entTopY + " " + entTopRow + " " + entLeftCol);
                 break;
             case "down":

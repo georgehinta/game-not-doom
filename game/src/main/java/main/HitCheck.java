@@ -1,12 +1,12 @@
 package main;
 
-// TODO: Remove unnecessary imports
+// TO- done- DO: Remove unnecessary imports
 
-import javax.xml.stream.events.EntityDeclaration;
+//import javax.xml.stream.events.EntityDeclaration;
 import java.awt.*; 
 
 import entity.Entity;
-import main.Screen;
+//import main.Screen;
 
 /**
  * equivalent to video 6 topic
@@ -27,59 +27,67 @@ public class HitCheck {
      * @param ent
      */
     public void CheckTile(Entity ent){
-        // TODO: 2023-04-01  // Single dot rule broken
+        // TO -done- DO: 2023-04-01  // Single dot rule broken
 
-        int entLeftX = ent.x + ent.collisionBox.x;
-        int entRightX = ent.x + ent.collisionBox.x + ent.collisionBox.width;
-        int entTopY = ent.y + ent.collisionBox.y;
-        int entBottomY = ent.y + ent.collisionBox.y + ent.collisionBox.height;
+        int entLeftX = ent.x + ent.getCollisionX();
+        int entRightX = ent.x + ent.getCollisionX() + ent.getCollisionWidth();
+        int entTopY = ent.y + ent.getCollisionY();
+        int entBottomY = ent.y + ent.getCollisionY() + ent.getCollisionHeight();
 
         int entLeftCol = entLeftX/gp.tileSize;
         int entRightCol = entRightX/gp.tileSize;
         int entTopRow = entTopY/gp.tileSize;
         int entBotRow = entBottomY/gp.tileSize;
-        // TODO: 2023-04-01  // Unnecessary print statement
-        //System.out.println(ent.y + " " + entTopY + " " + entTopRow + " " + entLeftCol);
+        // TO -done- DO: 2023-04-01  // Unnecessary print statement 
 
-        int tile1, tile2;
-        // TODO: 2023-04-01  // Single dot rule broken again lines 47-49
+        int tile1 = 0, tile2 = 0;
+        // TO -done- DO: 2023-04-01  // Single dot rule broken again lines 47-49
         switch(ent.direction){
             case "up":
                 entTopRow = (entTopY - ent.speed)/gp.tileSize;
-                tile1 = gp.tileM.mapTileNum[entLeftCol][entTopRow];
-                tile2 = gp.tileM.mapTileNum[entRightCol][entTopRow];
-                // TODO: 2023-04-01 Duplicate code, poor switch statement organization
+                //tile1 = gp.tileM.mapTileNum[entLeftCol][entTopRow];
+                //tile2 = gp.tileM.mapTileNum[entRightCol][entTopRow];
+                tile1 = gp.getTileType(entLeftCol, entTopRow);
+                tile2 = gp.getTileType(entRightCol, entTopRow);
+                // TO -done- DO: 2023-04-01 Duplicate code, poor switch statement organization
 
-                if (gp.tileM.tile[tile1].collision == true || gp.tileM.tile[tile2].collision == true){
-                    ent.collisionOn = true;
-                }
-                // TODO: 2023-04-01  // Remove unnecessary print statement
-                //System.out.println(ent.y + " " + entTopY + " " + entTopRow + " " + entLeftCol);
+                
                 break;
             case "down":
                 entBotRow = (entBottomY + ent.speed)/gp.tileSize;
-                tile1 = gp.tileM.mapTileNum[entLeftCol][entBotRow];
-                tile2 = gp.tileM.mapTileNum[entRightCol][entBotRow];
-                if (gp.tileM.tile[tile1].collision == true || gp.tileM.tile[tile2].collision == true){
-                    ent.collisionOn = true;
-                }
+                //tile1 = gp.tileM.mapTileNum[entLeftCol][entBotRow];
+                //tile2 = gp.tileM.mapTileNum[entRightCol][entBotRow];
+                tile1 = gp.getTileType(entLeftCol, entBotRow);
+                tile2 = gp.getTileType(entRightCol, entBotRow);
+                
                 break;
             case "left":
                 entLeftCol = (entLeftX - ent.speed)/gp.tileSize;
-                tile1 = gp.tileM.mapTileNum[entLeftCol][entTopRow];
-                tile2 = gp.tileM.mapTileNum[entLeftCol][entBotRow];
-                if (gp.tileM.tile[tile1].collision == true || gp.tileM.tile[tile2].collision == true){
-                    ent.collisionOn = true;
-                }
+                //tile1 = gp.tileM.mapTileNum[entLeftCol][entTopRow];
+                //tile2 = gp.tileM.mapTileNum[entLeftCol][entBotRow];
+                tile1 = gp.getTileType(entLeftCol, entTopRow);
+                tile2 = gp.getTileType(entLeftCol, entBotRow);
+                
                 break;
             case "right":
                 entRightCol = (entRightX + ent.speed)/gp.tileSize;
-                tile1 = gp.tileM.mapTileNum[entRightCol][entTopRow];
-                tile2 = gp.tileM.mapTileNum[entRightCol][entBotRow];
-                if (gp.tileM.tile[tile1].collision == true || gp.tileM.tile[tile2].collision == true){
-                    ent.collisionOn = true;
-                }
+                //tile1 = gp.tileM.mapTileNum[entRightCol][entTopRow];
+                //tile2 = gp.tileM.mapTileNum[entRightCol][entBotRow];
+                tile1 = gp.getTileType(entRightCol, entTopRow);
+                tile2 = gp.getTileType(entRightCol, entBotRow);
+                
                 break;
+        }
+
+        /*
+         * 
+         if (gp.tileM.tile[tile1].collision == true || gp.tileM.tile[tile2].collision == true){
+             ent.collisionOn = true;
+            }
+            */
+
+        if (gp.tileCollidable(tile1) || gp.tileCollidable(tile2)){
+            ent.collisionOn = true;
         }
         
     }
@@ -92,68 +100,45 @@ public class HitCheck {
      */
     public int checkItem(Entity ent, boolean player){
         int index = 999;
-        for (int i = 0; i <gp.items.length; i++){
+        for (int i = 0; i <gp.getItemLength(); i++){
             if (gp.items[i] != null){
                 // get entity's collision box
-                // TODO: 2023-04-01  Provide getter method for hitbox, single dot rule
-                Rectangle ent_collision = new Rectangle(ent.collisionBox.x + ent.x,
-                                                        ent.collisionBox.y + ent.y,
-                                                        ent.collisionBox.width,
-                                                        ent.collisionBox.height);
+                // TO -done- DO: 2023-04-01  Provide getter method for hitbox, single dot rule
+                Rectangle ent_collision = new Rectangle(ent.getCollisionX() + ent.x,
+                                                        ent.getCollisionY() + ent.y,
+                                                        ent.getCollisionWidth(),
+                                                        ent.getCollisionHeight());
                 // get item's collision box
-                Rectangle item_collision = new Rectangle(gp.items[i].x + gp.tileSize/4, gp.items[i].y + gp.tileSize/4, 
+                Rectangle item_collision = new Rectangle(gp.getItemX(i) + gp.tileSize/4, gp.getItemY(i) + gp.tileSize/4, 
                                                         gp.tileSize/2, gp.tileSize/2);
                 
                 switch(ent.direction){
                     case "up":
                         ent_collision.y -= ent.speed;
-                        if (ent_collision.intersects(item_collision)){
-                            //System.out.println("up collision!");
-                            if (gp.items[i].collision){
-                                ent.collisionOn = true;
-                            }
-                            if (player == true){
-                                index = i;
-                            }
-                        }
+                        
                         break;
                     case "down":
                         ent_collision.y += ent.speed;
-                        if (ent_collision.intersects(item_collision)){
-                            //System.out.println("down collision!");
-                            if (gp.items[i].collision){
-                                ent.collisionOn = true;
-                            }
-                            if (player == true){
-                                index = i;
-                            }
-                        }
+                        
                         break;
                     case "left":
                         ent_collision.x -= ent.speed;
-                        if (ent_collision.intersects(item_collision)){
-                            //System.out.println("left collision!");
-                            if (gp.items[i].collision){
-                                ent.collisionOn = true;
-                            }
-                            if (player == true){
-                                index = i;
-                            }
-                        }
+                        
                         break;
                     case "right":
                         ent_collision.x += ent.speed;
-                        if (ent_collision.intersects(item_collision)){
-                            // System.out.println("right collision!");
-                            if (gp.items[i].collision){
-                                ent.collisionOn = true;
-                            }
-                            if (player == true){
-                                index = i;
-                            }
-                        }
+                        
                         break;
 
+                }
+                if (ent_collision.intersects(item_collision)){
+                    //System.out.println("up collision!");
+                    if (gp.itemCollidable(i)){
+                        ent.collisionOn = true;
+                    }
+                    if (player == true){
+                        index = i;
+                    }
                 }
 
             }

@@ -207,6 +207,32 @@ public class Screen extends JPanel implements Runnable{
             return tileM.pathfind(from,to);
 
         }
+
+    public int getTileType(int col, int row){
+
+        return tileM.getTileType(col, row);
     }
+
+    public Boolean tileCollidable (int tile){
+        return tileM.tileCollidable(tile);
+    }
+
+    public int getItemLength(){
+        return items.length;
+    }
+
+    public int getItemX(int i){
+        return items[i].x;
+    }
+
+    public int getItemY(int i){
+        return items[i].y;
+    }
+
+    public Boolean itemCollidable(int i){
+        return items[i].collision;
+    }
+
+}
 
 

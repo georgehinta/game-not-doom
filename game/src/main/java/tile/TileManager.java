@@ -6,7 +6,7 @@ import main.Screen;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
-import java.awt.image.BufferedImage;
+//import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -200,5 +200,14 @@ public class TileManager {
 
         return "error";
 
+    }
+
+    public int getTileType(int col, int row){
+
+        return mapTileNum[col][row];
+    }
+
+    public Boolean tileCollidable (int a){
+        return tile[a].collision;
     }
 }

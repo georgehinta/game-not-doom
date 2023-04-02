@@ -61,4 +61,20 @@ public class Entity {
 
         return image;
     }
+
+    public int getCollisionX(){
+        return collisionBox.x;
+    }
+
+    public int getCollisionY(){
+        return collisionBox.y;
+    }
+
+    public int getCollisionWidth(){
+        return collisionBox.width;
+    }
+
+    public int getCollisionHeight(){
+        return collisionBox.height;
+    }
 }

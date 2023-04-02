@@ -1,5 +1,7 @@
 package main;
 
+// Remove unnecessary imports
+
 import javax.xml.stream.events.EntityDeclaration;
 import java.awt.*; 
 
@@ -25,7 +27,8 @@ public class HitCheck {
      * @param ent
      */
     public void CheckTile(Entity ent){
-
+        // Single dot rule broken
+        // Lines 30-33
         int entLeftX = ent.x + ent.collisionBox.x;
         int entRightX = ent.x + ent.collisionBox.x + ent.collisionBox.width;
         int entTopY = ent.y + ent.collisionBox.y;
@@ -35,11 +38,11 @@ public class HitCheck {
         int entRightCol = entRightX/gp.tileSize;
         int entTopRow = entTopY/gp.tileSize;
         int entBotRow = entBottomY/gp.tileSize;
-
+        // Unnecessary print statement
         //System.out.println(ent.y + " " + entTopY + " " + entTopRow + " " + entLeftCol);
 
         int tile1, tile2;
-
+        // Single dot rule broken again lines 47-49
         switch(ent.direction){
             case "up":
                 entTopRow = (entTopY - ent.speed)/gp.tileSize;
@@ -48,6 +51,7 @@ public class HitCheck {
                 if (gp.tileM.tile[tile1].collision == true || gp.tileM.tile[tile2].collision == true){
                     ent.collisionOn = true;
                 }
+                // Remove unecessary print statement
                 //System.out.println(ent.y + " " + entTopY + " " + entTopRow + " " + entLeftCol);
                 break;
             case "down":

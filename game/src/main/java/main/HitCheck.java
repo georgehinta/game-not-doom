@@ -27,8 +27,8 @@ public class HitCheck {
      * @param ent
      */
     public void CheckTile(Entity ent){
-        // Single dot rule broken
-        // Lines 30-33
+        // TODO: 2023-04-01  // Single dot rule broken
+
         int entLeftX = ent.x + ent.collisionBox.x;
         int entRightX = ent.x + ent.collisionBox.x + ent.collisionBox.width;
         int entTopY = ent.y + ent.collisionBox.y;
@@ -93,6 +93,7 @@ public class HitCheck {
         for (int i = 0; i <gp.items.length; i++){
             if (gp.items[i] != null){
                 // get entity's collision box
+                // TODO: 2023-04-01  Provide getter method for hitbox, single dot rule
                 Rectangle ent_collision = new Rectangle(ent.collisionBox.x + ent.x,
                                                         ent.collisionBox.y + ent.y,
                                                         ent.collisionBox.width,
@@ -164,6 +165,8 @@ public class HitCheck {
      * @param ent1 is entity 1
      * @param ent2 is entity 2
      */
+    // TODO: 2023-04-01 Apply single dot rule, lines 172 - 180
+    
     public void checkEnt(Entity ent1, Entity ent2){
         if (ent2 != null){
             // get entity's collision box

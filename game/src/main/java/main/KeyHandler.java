@@ -21,6 +21,11 @@ public class KeyHandler implements KeyListener {
         this.gp = gp;
     }
 
+    @Override
+    public void keyTyped(KeyEvent input){
+        // PETER: idk why i had to add this it wouldn't compile otherwise, apr 1, 2023
+    }
+
     /**
      * detects which key is pressed
      */

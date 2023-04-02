@@ -86,6 +86,7 @@ public class UI {
 
             g2.drawImage(keyImage, gp.tileSize / 2, gp.tileSize / 5, gp.tileSize, gp.tileSize, null);
             g2.drawString("x " + gp.player.keyCount, gp.tileSize*3/2, gp.tileSize);
+            //TODO: change above line gp.player.keyCount 
             drawPlayerLife();
             // Time
             playTime += (double) 1 / 60;

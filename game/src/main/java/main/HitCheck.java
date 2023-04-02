@@ -48,10 +48,12 @@ public class HitCheck {
                 entTopRow = (entTopY - ent.speed)/gp.tileSize;
                 tile1 = gp.tileM.mapTileNum[entLeftCol][entTopRow];
                 tile2 = gp.tileM.mapTileNum[entRightCol][entTopRow];
+                // TODO: 2023-04-01 Duplicate code, poor switch statement organization
+
                 if (gp.tileM.tile[tile1].collision == true || gp.tileM.tile[tile2].collision == true){
                     ent.collisionOn = true;
                 }
-                // TODO: 2023-04-01  // Remove unecessary print statement
+                // TODO: 2023-04-01  // Remove unnecessary print statement
                 //System.out.println(ent.y + " " + entTopY + " " + entTopRow + " " + entLeftCol);
                 break;
             case "down":

@@ -22,7 +22,6 @@ public class Player<Score> extends Entity {
     // initialize counts of items/score
     private int keyCount = 0;
     private int Score = 0;
-    int bonusItemCount = 0;
 
     /**
      * Getter for player score

@@ -15,7 +15,7 @@ import java.io.IOException;
  * of items.
  */
 
-public class Player<Score> extends Entity {
+public class Player extends Entity {
 
     Screen gp;
     KeyHandler keyH;

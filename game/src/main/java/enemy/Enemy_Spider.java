@@ -1,12 +1,12 @@
 package enemy;
-// TODO: 2023-04-01  Remove unused imports
+// TO-done-DO: 2023-04-01  Remove unused imports
 import entity.Entity;
 import main.Screen;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
+//import javax.imageio.ImageIO;
 //import java.util.random.*;
-import java.util.Random;
+//import java.util.Random;
 
 /**
  * main enemy type in game

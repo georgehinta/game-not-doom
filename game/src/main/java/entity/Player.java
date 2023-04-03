@@ -20,7 +20,7 @@ public class Player<Score> extends Entity {
     Screen gp;
     KeyHandler keyH;
     // initialize counts of items/score
-    public int keyCount = 0;
+    private int keyCount = 0;
     private int Score = 0;
     int bonusItemCount = 0;
 

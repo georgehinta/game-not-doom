@@ -42,12 +42,12 @@ public class Screen extends JPanel implements Runnable{
     public final int screenWidth = tileSize * maxScreenCol; //960 pixels
     public final int screenHeight = tileSize * maxScreenRow; //960 pixels
 
-
     int FPS = 60;
     /**
      * Instantiating all classes such as itemsetter, hitcheck (collision), user input, UI, and enemy.
      */
     public TileManager tileM = new TileManager(this);
+
     // User Input
     KeyHandler keyH = new KeyHandler(this);
     Thread gameThread;
@@ -233,6 +233,16 @@ public class Screen extends JPanel implements Runnable{
         return items[i].collision;
     }
 
+    // Getter for player score
+    public int getGetScore() {
+          return player.getScore();
+    }
+    // Getter for player keycount
+    public int getGetKeyCount() {
+            return player.getKeyCount();
+    }
+
 }
+
 
 

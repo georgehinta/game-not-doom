@@ -13,6 +13,8 @@ import java.text.DecimalFormat;
 import java.lang.Boolean;
 import item.Health;
 import item.*;
+import entity.Player;
+
 /**
  * UI Class, handles all on screen images such as score (keys) and health.
  * Also handles victory screen and game over screen.
@@ -33,6 +35,7 @@ public class UI {
      * Measure playtime for on-screen timer
      * */
     double playTime;
+
     DecimalFormat dFormat = new DecimalFormat("#0.00");
     public UI(Screen gp) {
         this.gp = gp;
@@ -127,8 +130,8 @@ public class UI {
         int y = gp.screenHeight/2;
         g2.drawString(text,x,y);
         g2.drawString("Time:" + dFormat.format(playTime), alignTextCenter("Time:" + dFormat.format(playTime)), 11*gp.tileSize);
-        g2.drawString("Score: " + gp.player.Score, alignTextCenter("Score: " + gp.player.Score),12*gp.tileSize);
-        //TODO: change above line gp.player.Score to a getter method with private field score
+        g2.drawString("Score: " + gp.getGetScore(), alignTextCenter("Score: " + gp.getGetScore()),12*gp.tileSize);
+
 
     }
 

@@ -3,7 +3,6 @@ package entity;
 import main.Screen;
 import main.KeyHandler;
 import javax.imageio.ImageIO;
-
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -16,15 +15,25 @@ import java.io.IOException;
  * of items.
  */
 
-public class Player extends Entity {
+public class Player<Score> extends Entity {
 
     Screen gp;
     KeyHandler keyH;
     // initialize counts of items/score
-    public int keyCount = 0;
-    public int Score = 0;
-    int bonusItemCount = 0;
+    private int keyCount = 0;
+    private int Score = 0;
 
+    /**
+     * Getter for player score
+     */
+
+    public int getScore() {
+        return this.Score;
+
+    }
+    public int getKeyCount() {
+        return this.keyCount;
+    }
     /**
      * constructor, given acess to game screen and key handler to read wasd and escape for player inputs
      * @param gp
@@ -44,7 +53,6 @@ public class Player extends Entity {
         ///------------///
         ///------------///
         ///------------///
-
 
 
         setDefaultValues();
@@ -266,6 +274,10 @@ public class Player extends Entity {
         }
         // draw player at correct coordinates
         g2.drawImage(image, x, y, gp.tileSize, gp.tileSize, null);
+
+
+
+
 
     }
 }

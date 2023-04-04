@@ -46,7 +46,7 @@ public class UI {
             keyImage = ImageIO.read(new File("game/src/main/resources/objects/key.png"));
         }catch(IOException e) {
             //e.printStackTrace();
-            System.out.println("david's implementation failed, going over to og implementation");
+            //System.out.println("david's implementation failed, going over to og implementation");
             david_import_failed = true;
         }
         if (david_import_failed){
@@ -54,7 +54,7 @@ public class UI {
             try{
                 keyImage = ImageIO.read(getClass().getResourceAsStream("/objects/key.png"));
             } catch (IOException e){
-                System.out.println("problem loading key image, switching to david's implementation");
+                //System.out.println("problem loading key image, switching to david's implementation");
                 e.printStackTrace();
             }
         }

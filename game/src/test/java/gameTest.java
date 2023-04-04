@@ -1,5 +1,4 @@
-package main;
-//import main;
+import main.Screen;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 //import java.beans.Transient;

@@ -1,4 +1,4 @@
-package main;
+import main.Screen;
 import org.junit.Test;
 import tile.TileManager;
 

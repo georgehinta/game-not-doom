@@ -161,6 +161,8 @@ public class Player extends Entity {
                 }
             }
 
+            System.out.println(Integer.toString(x) + " " + Integer.toString(y));
+
             spriteCounter++;
             if(spriteCounter > 12) {
                 // alternate between walking sprites

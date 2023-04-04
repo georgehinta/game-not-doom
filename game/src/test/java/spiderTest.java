@@ -1,5 +1,5 @@
-package main;
-//import main;
+import enemy.Enemy_Spider;
+import main.Screen;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 
@@ -14,13 +14,13 @@ public class spiderTest {
     @Test
     public void subTest(){
 
-        Enemy_Spider a = new Enemy_Spider(new Screen());
-        a.x = 100;
-        a.y = 100;
+        Screen screen = new Screen();
+        screen.setUpGame();
+        Enemy_Spider a = screen.enemy[0];
 
+        assertEquals(a.y, 192);
         a.update();
-        a.update();
-        System.out.println(a.y);
+        assertEquals(a.y, 191);
     }
     
 }

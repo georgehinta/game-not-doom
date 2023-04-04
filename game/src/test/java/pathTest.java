@@ -6,7 +6,7 @@ import static org.junit.Assert.assertEquals;
 
 public class pathTest {
 
-    public TileManager tileM = new TileManager(new Screen());
+    public TileManager tileM = new TileManager(NULL);
     
     @Test
     public void subTest(){

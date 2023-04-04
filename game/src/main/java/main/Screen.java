@@ -1,14 +1,10 @@
 package main;
-
 import item.*;
-
 import entity.Player;
 import tile.TileManager;
-
 import javax.swing.JPanel;
 import java.awt.*;
 import enemy.Enemy_Spider;
-
 /**
  * Screen class - subclass of JPanel and works as the games 'screen'
  * Instantiates classes which include item setting, collision detection, UI,
@@ -69,7 +65,7 @@ public class Screen extends JPanel implements Runnable{
     public final int playState = 1;
     public final int pauseState = 2;
     public final int victoryState = 3;
-    public final int gameOverState = 4;
+    public final int gameOverState = 6;
 
     // Set UI
     public UI ui = new UI(this);
@@ -203,11 +199,8 @@ public class Screen extends JPanel implements Runnable{
      * Passes from,to values to tile
      */
         public String pathfind(int[] from, int[] to){
-
             return tileM.pathfind(from,to);
-
         }
-
     public int getTileType(int col, int row){
 
         return tileM.getTileType(col, row);
@@ -249,6 +242,3 @@ public class Screen extends JPanel implements Runnable{
             return player.getmaxLife();
     }
 }
-
-
-

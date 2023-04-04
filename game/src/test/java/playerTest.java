@@ -27,6 +27,5 @@ public class playerTest {
         x = screen.getPlayerLife();
         assertEquals(screen.gameOverState, x);
 
-
     }
 }

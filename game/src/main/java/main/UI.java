@@ -116,7 +116,6 @@ public class UI {
         int y = gp.screenHeight/2;
         g2.drawString(text,x,y);
     }
-    
     public void victoryScreen() {
         g2.setColor(Color.black);
         String text = "VICTORY!";

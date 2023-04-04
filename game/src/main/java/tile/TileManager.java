@@ -205,6 +205,7 @@ public class TileManager {
     public int getTileType(int col, int row){
 
         return mapTileNum[col][row];
+
     }
 
     public Boolean tileCollidable (int a){

@@ -14,12 +14,12 @@ public class playerTest {
 
     @Test
     public void subTest() {
+        setup();
         Screen screen = new Screen();
         screen.setUpGame();
         screen.startGameThread();
         // Player should start with 6 lives
         assertEquals(6, screen.getPlayerLife());
-
         // Player should start with 0 keys/score
         assertEquals(0, screen.getPlayerScore());
         // GAME-OVER if player life is 0

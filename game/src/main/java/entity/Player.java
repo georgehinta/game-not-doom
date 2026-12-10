@@ -34,6 +34,19 @@ public class Player extends Entity {
     public int getKeyCount() {
         return this.keyCount;
     }
+
+    // Added after the course for levels: reset per-level state and place the player
+    public void resetKeys() {
+        this.keyCount = 0;
+    }
+    public void setScore(int score) {
+        this.Score = score;
+    }
+    public void placeAt(int col, int row) {
+        x = col * gp.tileSize;
+        y = row * gp.tileSize;
+        direction = "down";
+    }
     /**
      * constructor, given acess to game screen and key handler to read wasd and escape for player inputs
      * @param gp
@@ -161,7 +174,8 @@ public class Player extends Entity {
                 }
             }
 
-            System.out.println(Integer.toString(x) + " " + Integer.toString(y));
+            // Reworked note: turned off after the course, it printed the position every frame
+            // System.out.println(Integer.toString(x) + " " + Integer.toString(y));
 
             spriteCounter++;
             if(spriteCounter > 12) {

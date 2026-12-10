@@ -90,6 +90,8 @@ public class UI {
             // Time
             playTime += (double) 1 / 60;
             g2.drawString("Time:" + dFormat.format(playTime), gp.tileSize * 15, gp.tileSize);
+            // Added after the course: current level in the top bar
+            drawLevelLabel();
         } 
         if (gp.gameState == gp.pauseState) {
             if(g2.getColor() == Color.white) {
@@ -106,6 +108,51 @@ public class UI {
         if (gp.gameState == gp.gameOverState) {
             gameOverScreen();
         }
+        // Added after the course
+        if (gp.gameState == gp.levelCompleteState) {
+            levelCompleteScreen();
+        }
+    }
+
+    /**
+     * Added after the course: level label, level-clear screen and the shaded box behind screen text.
+     */
+    public void drawLevelLabel() {
+        Font old = g2.getFont();
+        g2.setFont(old.deriveFont(28f));
+        String text = "Level " + gp.currentLevel + "/" + gp.totalLevels;
+        g2.drawString(text, gp.tileSize * 8, gp.tileSize * 3 / 4 + 4);
+        g2.setFont(old);
+    }
+
+    public void drawPanel(int rows) {
+        int w = gp.tileSize * 14;
+        int h = gp.tileSize * rows;
+        int x = (gp.screenWidth - w) / 2;
+        int y = gp.screenHeight / 2 - gp.tileSize * 2;
+        g2.setColor(new Color(0, 0, 0, 200));
+        g2.fillRoundRect(x, y, w, h, 30, 30);
+    }
+
+    public void levelCompleteScreen() {
+        drawPanel(6);
+        g2.setColor(Color.white);
+        String title = "LEVEL " + gp.currentLevel + " CLEAR";
+        g2.drawString(title, alignTextCenter(title), gp.screenHeight / 2 - gp.tileSize / 2);
+        String score = "Score: " + gp.getPlayerScore();
+        g2.drawString(score, alignTextCenter(score), gp.screenHeight / 2 + gp.tileSize / 2);
+        String next = "Next: " + nextLevelName();
+        g2.drawString(next, alignTextCenter(next), gp.screenHeight / 2 + gp.tileSize * 3 / 2);
+        String hint = "Press ENTER";
+        g2.drawString(hint, alignTextCenter(hint), gp.screenHeight / 2 + gp.tileSize * 5 / 2);
+    }
+
+    private String nextLevelName() {
+        try {
+            return LevelLoader.load(gp.currentLevel + 1).name;
+        } catch (RuntimeException e) {
+            return "Level " + (gp.currentLevel + 1);
+        }
     }
     /**
      * Pause screen, victory screen, game-over screen methods
@@ -119,6 +166,12 @@ public class UI {
     public void victoryScreen() {
         g2.setColor(Color.black);
         String text = "VICTORY!";
+        // Added after the course: with more than one level this is the end of the run
+        if (gp.totalLevels > 1) {
+            drawPanel(6);
+            g2.setColor(Color.white);
+            text = "ALL " + gp.totalLevels + " LEVELS CLEAR!";
+        }
         int x = alignTextCenter(text);
         int y = gp.screenHeight/2;
         g2.drawString(text,x,y);
@@ -134,6 +187,9 @@ public class UI {
         int x = alignTextCenter(text);
         int y = gp.screenHeight/2;
         g2.drawString(text,x,y);
+        // Added after the course
+        String hint = "Press ENTER to retry level " + gp.currentLevel;
+        g2.drawString(hint, alignTextCenter(hint), y + gp.tileSize);
     }
 
     /**

@@ -65,7 +65,18 @@ public class Screen extends JPanel implements Runnable{
     public final int playState = 1;
     public final int pauseState = 2;
     public final int victoryState = 3;
+    // Added after the course: shown between levels
+    public final int levelCompleteState = 4;
     public final int gameOverState = 6;
+
+    /**
+     * Added after the course: level progression.
+     * Level 1 is the original map. Levels 2+ come from resources/levels/levelN.txt (see LevelLoader).
+     */
+    public int currentLevel = 1;
+    public int totalLevels = 1 + LevelLoader.countFileLevels();
+    public String levelName = "The Tower";
+    private int scoreAtLevelStart = 0;
 
     // Set UI
     public UI ui = new UI(this);
@@ -90,6 +101,47 @@ public class Screen extends JPanel implements Runnable{
         iSetter.setItems();
         iSetter.setEnemies();
         gameState = playState;
+        currentLevel = 1;
+    }
+
+    /**
+     * Added after the course: set up level n. Level 1 rebuilds the original map,
+     * later levels are read from their text file.
+     */
+    public void loadLevel(int n) {
+        if (n == 1) {
+            tileM.loadMap();
+            items = new Item[10];
+            enemy = new Enemy_Spider[5];
+            iSetter.setItems();
+            iSetter.setEnemies();
+            player.x = 100;
+            player.y = 100;
+            player.direction = "down";
+            levelName = "The Tower";
+        } else {
+            LevelLoader.Level lv = LevelLoader.load(n);
+            LevelLoader.apply(this, lv);
+            levelName = lv.name;
+        }
+        currentLevel = n;
+        player.resetKeys();
+        keyH.enterPressed = false;
+        gameState = playState;
+    }
+
+    /** Next level: score carries over and the player heals one heart. */
+    public void nextLevel() {
+        scoreAtLevelStart = player.getScore();
+        player.life = Math.min(player.getmaxLife(), player.life + 2);
+        loadLevel(currentLevel + 1);
+    }
+
+    /** Retry the current level with full health and the score it started with. */
+    public void retryLevel() {
+        player.life = player.getmaxLife();
+        player.setScore(scoreAtLevelStart);
+        loadLevel(currentLevel);
     }
     public void startGameThread(){
         gameThread = new Thread(this);
@@ -136,6 +188,19 @@ public class Screen extends JPanel implements Runnable{
                 gameState = gameOverState;
 
                 
+            }
+            // Added after the course: the exit opens the next level until the last one
+            if (gameState == victoryState && currentLevel < totalLevels) {
+                gameState = levelCompleteState;
+                keyH.enterPressed = false;
+            }
+            if (keyH.enterPressed && (gameState == levelCompleteState || gameState == gameOverState)) {
+                keyH.enterPressed = false;
+                if (gameState == levelCompleteState) {
+                    nextLevel();
+                } else {
+                    retryLevel();
+                }
             }
             if (gameState == playState) {
                 player.update();
